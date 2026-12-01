@@ -4,8 +4,6 @@ import {
 } from "@plausible-analytics/tracker";
 import { useState } from "react";
 
-plausibleInit({ domain: "ohlasy.info" });
-
 export type SubscriptionProps = {
   /** Address to subscribe */
   email: string;
@@ -17,6 +15,7 @@ export function useNewsletterSubscription() {
 
   async function subscribe({ email }: SubscriptionProps) {
     setState("subscribing");
+    plausibleInit({ domain: "ohlasy.info" });
     const success = await subscribeToNewsletter(email);
     if (success) {
       trackEvent("Newsletter Subscribe", {});

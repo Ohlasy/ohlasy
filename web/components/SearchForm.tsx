@@ -7,10 +7,10 @@ import {
 import { useState } from "react";
 import { Button } from "@/components/Button";
 
-plausibleInit({ domain: "ohlasy.info" });
-
 export const SearchForm = () => {
   const [query, setQuery] = useState("");
+  plausibleInit({ domain: "ohlasy.info" });
+
   const handleSubmit = (event: React.SyntheticEvent) => {
     trackEvent("Site Search", {
       props: { query },
