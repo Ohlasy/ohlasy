@@ -1,6 +1,5 @@
 {
-  "name": "ohlasy-infra-tests",
-  "version": "1.0.0",
+  "name": "@ohlasy/infra",
   "private": true,
   "type": "module",
   "scripts": {

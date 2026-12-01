@@ -1,11 +1,6 @@
 {
-  "name": "ohlasy-web",
-  "version": "1.0.0",
-  "description": "A regional newspaper website",
-  "homepage": "https://ohlasy.info/",
-  "repository": "Ohlasy/web",
-  "author": "Tomáš Znamenáček <zoul@ohlasy.info>",
-  "license": "MIT",
+  "name": "@ohlasy/web",
+  "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
