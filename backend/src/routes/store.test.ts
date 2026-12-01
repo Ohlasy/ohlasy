@@ -1,7 +1,7 @@
 import assert from "node:assert";
 import test from "node:test";
-import type { Book } from "../data/books.ts";
-import type { IncomingOrder } from "../data/orders.ts";
+import type { Book } from "@ohlasy/core/books";
+import type { IncomingOrder } from "@ohlasy/core/store";
 import { HonoTester } from "../testing.ts";
 import { routes } from "./store.ts";
 
