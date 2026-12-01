@@ -5,16 +5,11 @@ import {
 import { useState } from "react";
 import { backend } from "@/src/utils";
 
-export type SubscriptionProps = {
-  /** Address to subscribe */
-  email: string;
-};
-
 export function useNewsletterSubscription() {
   type State = "idle" | "subscribing" | "subscribed" | "failed";
   const [state, setState] = useState<State>("idle");
 
-  async function subscribe({ email }: SubscriptionProps) {
+  async function subscribe(email: string) {
     setState("subscribing");
     plausibleInit({ domain: "ohlasy.info" });
     const response = await backend.newsletter.subscribe.$post({
