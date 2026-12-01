@@ -9,9 +9,8 @@ import { Button } from "@/components/Button";
 
 export const SearchForm = () => {
   const [query, setQuery] = useState("");
-  plausibleInit({ domain: "ohlasy.info" });
-
   const handleSubmit = (event: React.SyntheticEvent) => {
+    plausibleInit({ domain: "ohlasy.info" });
     trackEvent("Site Search", {
       props: { query },
       // Only navigate away after the event is logged

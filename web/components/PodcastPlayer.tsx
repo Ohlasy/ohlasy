@@ -20,7 +20,6 @@ export const PodcastPlayer = ({
   showMetadata,
   t,
 }: PodcastPlayerProps) => {
-  plausibleInit({ domain: "ohlasy.info" });
   return (
     <FullWidthCard>
       <div className="flex flex-col gap-7">
@@ -43,6 +42,7 @@ export const PodcastPlayer = ({
           className="w-full"
           src={t ? `${episode.url}#t=${t}` : episode.url}
           onPlay={() => {
+            plausibleInit({ domain: "ohlasy.info" });
             trackEvent("Start Playback", {});
           }}
         />

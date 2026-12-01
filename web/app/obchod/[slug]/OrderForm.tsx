@@ -14,10 +14,10 @@ type Props = {
 export function OrderForm({ itemId, onCancel = () => {} }: Props) {
   const { state, submit, pending } = useOrderSubmission();
   const [deliveryType, setDeliveryType] = useState<DeliveryType>("osobně");
-  plausibleInit({ domain: "ohlasy.info" });
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+    plausibleInit({ domain: "ohlasy.info" });
     trackEvent("Shop Order", {});
     submit(new FormData(event.currentTarget));
   };
