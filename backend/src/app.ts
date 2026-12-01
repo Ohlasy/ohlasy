@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { getAllBanners } from "./data/banners.ts";
 import type { Env } from "./env.ts";
+import { routes as analyticsRoutes } from "./routes/analytics.ts";
 import { routes as newsletterRoutes } from "./routes/newsletter.ts";
 import { routes as slackRoutes } from "./routes/slackbot.ts";
 import { routes as storeRoutes } from "./routes/store.ts";
@@ -31,7 +32,8 @@ const routes = app
   })
   .route("/newsletter", newsletterRoutes)
   .route("/slackbot", slackRoutes)
-  .route("/store", storeRoutes);
+  .route("/store", storeRoutes)
+  .route("/analytics", analyticsRoutes);
 
 // This can be imported from the client for type-safe backend calls
 export type RoutingSchema = typeof routes;
