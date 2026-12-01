@@ -3,8 +3,11 @@ import { test } from "node:test";
 import { imageSize } from "image-size";
 
 const baseUrl = "https://thumbs.ohlasy.info";
-const scaledImageUrl = (sourceImageUrl, width, height) =>
-  `${baseUrl}/insecure/rs:fill:${width}:${height}/plain/${sourceImageUrl}`;
+const scaledImageUrl = (
+  sourceImageUrl: string,
+  width: number,
+  height: number,
+) => `${baseUrl}/insecure/rs:fill:${width}:${height}/plain/${sourceImageUrl}`;
 const randomWidth = () => 100 + Math.floor(Math.random() * 400);
 
 // TBD: The caching times are quite long, will this hit older, already cached images eventually?
