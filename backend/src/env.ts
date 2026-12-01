@@ -1,4 +1,5 @@
 import type { Book } from "@ohlasy/core/books";
+import type { SavedOrder } from "@ohlasy/core/store";
 import { fetchAllBooks, fetchBookById } from "./data/books.ts";
 import {
   createInvoice,
@@ -6,7 +7,7 @@ import {
   type NewInvoice,
   type NewInvoicingSubject,
 } from "./data/fakturoid.ts";
-import { type SavedOrder, saveNewOrder } from "./data/orders.ts";
+import { saveNewOrder } from "./data/orders.ts";
 import type { S3UploadProps } from "./data/s3.ts";
 import { uploadFileToS3 } from "./data/s3.ts";
 import {

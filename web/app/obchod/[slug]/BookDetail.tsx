@@ -1,8 +1,8 @@
 "use client";
 
+import type { Book } from "@ohlasy/core/books";
 import { useState } from "react";
 import { Button } from "@/components/Button";
-import type { Book } from "@/src/data/books";
 import { OrderForm } from "./OrderForm";
 
 type Props = {

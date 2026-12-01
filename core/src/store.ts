@@ -1,11 +1,14 @@
 import z from "zod";
 
+export type DeliveryType = z.infer<typeof deliveryTypeSchema>;
+export const deliveryTypeSchema = z.enum(["osobně", "poštou", "knihkupectví"]);
+
 /** Incoming order as sent by client */
 export type IncomingOrder = z.infer<typeof incomingOrderSchema>;
 export const incomingOrderSchema = z.object({
   orderedItemId: z.string(),
   itemCount: z.number().int().positive().max(10),
-  deliveryType: z.enum(["osobně", "poštou", "knihkupectví"]),
+  deliveryType: deliveryTypeSchema,
   deliveryName: z.string(),
   deliveryAddress: z.string().optional(),
   deliveryEmail: z.email(),

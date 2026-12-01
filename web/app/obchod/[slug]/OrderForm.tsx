@@ -1,10 +1,11 @@
+import type { DeliveryType } from "@ohlasy/core/store";
 import {
   init as plausibleInit,
   track as trackEvent,
 } from "@plausible-analytics/tracker";
 import { type SubmitEvent, useState } from "react";
 import { Button } from "@/components/Button";
-import { type DeliveryType, useOrderSubmission } from "./actions";
+import { useOrderSubmission } from "./actions";
 
 type Props = {
   itemId: string;

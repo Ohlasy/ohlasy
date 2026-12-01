@@ -1,5 +1,5 @@
+import type { Book } from "@ohlasy/core/books";
 import type { Article } from "./article";
-import type { Book } from "./data/books";
 
 /** Site URL without trailing slash */
 export const siteUrl = "https://ohlasy.info";
