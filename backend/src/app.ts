@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { getAllBanners } from "./data/banners.ts";
 import type { Env } from "./env.ts";
 import { routes as newsletterRoutes } from "./routes/newsletter.ts";
 import { routes as slackRoutes } from "./routes/slackbot.ts";
@@ -21,6 +22,13 @@ app.use(
 // in order to build the app route schema correctly into `routes`.
 const routes = app
   .get("/", (c) => c.text("Hello!\n"))
+  .get("/banners", async (c) => {
+    c.header(
+      "Cache-Control",
+      "public, s-maxage=300, stale-while-revalidate=300",
+    );
+    return c.json(await getAllBanners());
+  })
   .route("/newsletter", newsletterRoutes)
   .route("/slackbot", slackRoutes)
   .route("/store", storeRoutes);

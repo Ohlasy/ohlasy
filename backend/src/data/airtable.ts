@@ -10,6 +10,7 @@ type FetchProps = {
   apiKey?: string;
   appId: string;
   tableId: string;
+  view?: string;
 };
 
 type Decoder<T> = (val: unknown) => T;
@@ -24,6 +25,7 @@ async function fetchAllRecordsRaw({
   apiKey = envApiKey,
   appId,
   tableId,
+  view,
 }: FetchProps) {
   const records: AirtableRecord[] = [];
   let offset: string | undefined;
@@ -31,8 +33,13 @@ async function fetchAllRecordsRaw({
   do {
     const url = buildTableUrl({ appId, tableId });
     url.searchParams.set("pageSize", "100");
+
     if (offset) {
       url.searchParams.set("offset", offset);
+    }
+
+    if (view) {
+      url.searchParams.set("view", view);
     }
 
     const res = await fetch(url, {

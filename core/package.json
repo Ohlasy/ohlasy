@@ -4,6 +4,7 @@
   "private": true,
   "exports": {
     "./books": "./src/books.ts",
+    "./banners": "./src/banners.ts",
     "./store": "./src/store.ts"
   },
   "scripts": {
