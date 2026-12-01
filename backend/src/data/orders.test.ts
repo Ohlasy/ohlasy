@@ -1,7 +1,8 @@
 import assert from "node:assert";
 import test from "node:test";
-import type { Book } from "./books.ts";
-import { buildInvoiceLines, type IncomingOrder } from "./orders.ts";
+import type { Book } from "@ohlasy/core/books";
+import type { IncomingOrder } from "@ohlasy/core/store";
+import { buildInvoiceLines } from "./orders.ts";
 
 test("Build invoice from order", () => {
   const invoice = buildInvoiceLines(sampleBook, sampleOrder);

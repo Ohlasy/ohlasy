@@ -1,28 +1,10 @@
 /** biome-ignore-all lint/complexity/useLiteralKeys: We prefer the keys to be consistent */
+
+import type { Book } from "@ohlasy/core/books";
+import type { IncomingOrder, SavedOrder } from "@ohlasy/core/store";
 import z from "zod";
 import { createRecord } from "./airtable.ts";
-import type { Book } from "./books.ts";
 import type { InvoiceLine } from "./fakturoid.ts";
-
-/** Incoming order as sent by client */
-export type IncomingOrder = z.infer<typeof incomingOrderSchema>;
-export const incomingOrderSchema = z.object({
-  orderedItemId: z.string(),
-  itemCount: z.number().int().positive().max(10),
-  deliveryType: z.enum(["osobně", "poštou", "knihkupectví"]),
-  deliveryName: z.string(),
-  deliveryAddress: z.string().optional(),
-  deliveryEmail: z.email(),
-  deliveryPhone: z.string(),
-});
-
-/** Order being saved to the DB or read from it */
-export type SavedOrder = z.infer<typeof savedOrderSchema>;
-export const savedOrderSchema = incomingOrderSchema.extend({
-  id: z.number(),
-  invoiceUrl: z.string(),
-  status: z.enum(["nová", "vyřízená", "stornovaná"]),
-});
 
 /** Order fields as stored in the DB */
 type SavedOrderDBFields = z.infer<typeof savedOrderDBFields>;

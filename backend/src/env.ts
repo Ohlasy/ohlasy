@@ -1,4 +1,5 @@
-import { type Book, fetchAllBooks, fetchBookById } from "./data/books.ts";
+import type { Book } from "@ohlasy/core/books";
+import { fetchAllBooks, fetchBookById } from "./data/books.ts";
 import {
   createInvoice,
   createInvoicingSubject,

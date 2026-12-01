@@ -1,0 +1,16 @@
+{
+  "name": "@ohlasy/core",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./books": "./src/books.ts",
+    "./store": "./src/store.ts"
+  },
+  "scripts": {
+    "lint": "biome lint ./src",
+    "test": "node --test --import tsx"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

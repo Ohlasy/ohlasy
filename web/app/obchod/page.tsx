@@ -1,9 +1,10 @@
+import { type Book, sortByYear } from "@ohlasy/core/books";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Button } from "@/components/Button";
-import { type Book, getAllBooks, sortByYear } from "@/src/data/books";
 import getScaledImageUrl from "@/src/imgproxy";
 import { RouteTo } from "@/src/routing";
+import { backend } from "@/src/utils";
 
 export const metadata: Metadata = {
   title: "Ohlasy: Knihy",
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 async function Page() {
-  const books = await getAllBooks();
+  const books = await backend.store.$get().then((r) => r.json());
   return (
     <div className="flex flex-col gap-7">
       {books.sort(sortByYear).map((book) => (

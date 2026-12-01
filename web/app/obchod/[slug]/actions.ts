@@ -1,15 +1,16 @@
+import type { IncomingOrder } from "@ohlasy/core/store";
 import { useState } from "react";
 import { backend } from "@/src/utils";
 
-export type DeliveryType = "osobně" | "poštou" | "knihkupectví";
+type DeliveryType = IncomingOrder["deliveryType"];
 
-export type OrderState =
+type OrderState =
   | { tag: "idle" }
   | { tag: "sending" }
   | { tag: "error"; message: string }
   | { tag: "sent"; orderId: number; invoiceUrl: string };
 
-const buildPayload = (formData: FormData) => {
+const buildPayload = (formData: FormData): IncomingOrder => {
   const get = (key: string) => (formData.get(key) as string | null) ?? "";
   const deliveryType = get("deliveryType") as DeliveryType;
   return {

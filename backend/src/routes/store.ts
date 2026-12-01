@@ -1,7 +1,7 @@
 import { zValidator } from "@hono/zod-validator";
+import { incomingOrderSchema } from "@ohlasy/core/store";
 import { Hono } from "hono";
-import { sortByYear } from "../data/books.ts";
-import { buildInvoiceLines, incomingOrderSchema } from "../data/orders.ts";
+import { buildInvoiceLines } from "../data/orders.ts";
 import type { Env } from "../env.ts";
 
 export const routes = new Hono<Env>()

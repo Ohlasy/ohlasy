@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { getAllBooks } from "@/src/data/books";
 import getScaledImageUrl from "@/src/imgproxy";
 import { RouteTo } from "@/src/routing";
+import { backend } from "@/src/utils";
 import { BookDetails } from "./BookDetail";
 
 type Params = {
@@ -60,7 +60,7 @@ export default async function Page({ params }: Props) {
 export const revalidate = 300;
 
 export async function generateStaticParams(): Promise<Params[]> {
-  const books = await getAllBooks();
+  const books = await backend.store.$get().then((r) => r.json());
   return books.map(({ slug }) => ({ slug }));
 }
 
@@ -86,4 +86,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 //
 
 const getBookWithSlug = (slug: string) =>
-  getAllBooks().then((books) => books.find((b) => b.slug === slug));
+  backend.store
+    .$get()
+    .then((r) => r.json())
+    .then((books) => books.find((b) => b.slug === slug));
