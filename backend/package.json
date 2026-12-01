@@ -2,6 +2,9 @@
   "name": "@ohlasy/backend",
   "type": "module",
   "private": true,
+  "exports": {
+    "./app": "./src/app.ts"
+  },
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "start": "node dist/index.js",
