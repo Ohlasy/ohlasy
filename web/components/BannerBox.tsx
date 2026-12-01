@@ -1,5 +1,5 @@
+import type { Banner } from "@ohlasy/core/banners";
 import Image from "next/image";
-import type { Banner } from "@/src/data/banners";
 
 export type BannerProps = {
   banner: Banner;

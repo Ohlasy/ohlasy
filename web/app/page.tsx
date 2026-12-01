@@ -1,3 +1,4 @@
+import type { Banner } from "@ohlasy/core/banners";
 import Link from "next/link";
 import { BannerBox } from "@/components/BannerBox";
 import { FundraisingBox } from "@/components/FundraisingBox";
@@ -6,20 +7,26 @@ import { SectionDivider } from "@/components/SectionDivider";
 import { ShortsBox } from "@/components/ShortsBox";
 import { compareByDate, getAllArticles, type Metadata } from "@/src/article";
 import { getAllAuthors } from "@/src/data/authors";
-import type { Banner } from "@/src/data/banners";
-import { getAllBanners } from "@/src/data/banners";
 import type { TopArticles } from "@/src/data/plausible";
 import { getTopArticles, plausibleEventClass } from "@/src/data/plausible";
 import { getAllShorts } from "@/src/data/shorts";
 import { RouteTo } from "@/src/routing";
-import { endlessGeneratorOf, shuffleInPlace, tilde } from "@/src/utils";
+import {
+  backend,
+  endlessGeneratorOf,
+  shuffleInPlace,
+  tilde,
+} from "@/src/utils";
 
 // Revalidate this page every 5 minutes
 export const revalidate = 300;
 
 /** Home page */
 const Page = async () => {
-  const banners = await getAllBanners().then(shuffleInPlace);
+  const banners = await backend.banners
+    .$get()
+    .then((r) => r.json())
+    .then(shuffleInPlace);
   const shorts = await getAllShorts();
   const topArticles = await getTopArticles();
   const articles = getAllArticles("content/articles").sort(compareByDate);

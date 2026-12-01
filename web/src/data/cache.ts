@@ -1,7 +1,8 @@
+import type { Banner } from "@ohlasy/core/banners";
 import { type Article, getAllArticles } from "@/src/article";
 import { articleRoot } from "@/src/server-utils";
+import { backend } from "@/src/utils";
 import { type Author, getAllAuthors } from "./authors";
-import { type Banner, getAllBanners } from "./banners";
 
 type Cache = {
   banners: Banner[];
@@ -14,7 +15,7 @@ let cache: Cache | undefined;
 export async function getCachedData(): Promise<Cache> {
   if (cache === undefined) {
     cache = {
-      banners: await getAllBanners(),
+      banners: await backend.banners.$get().then((r) => r.json()),
       articles: getAllArticles(articleRoot),
       authors: await getAllAuthors(),
     };
