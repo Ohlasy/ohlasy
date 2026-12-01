@@ -2,6 +2,7 @@
  * @type {import('next').NextConfig}
  */
 const nextConfig = {
+  transpilePackages: ["@ohlasy/core"],
   logging: {
     fetches: {
       fullUrl: true,

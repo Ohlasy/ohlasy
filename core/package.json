@@ -3,17 +3,10 @@
   "type": "module",
   "private": true,
   "exports": {
-    "./books": {
-      "types": "./src/books.ts",
-      "default": "./dist/books.js"
-    },
-    "./store": {
-      "types": "./src/store.ts",
-      "default": "./dist/store.js"
-    }
+    "./books": "./src/books.ts",
+    "./store": "./src/store.ts"
   },
   "scripts": {
-    "build": "tsc",
     "lint": "biome lint ./src",
     "test": "node --test --import tsx"
   },
