@@ -1,10 +1,13 @@
 "use client";
 
-import Plausible from "plausible-tracker";
+import {
+  init as plausibleInit,
+  track as trackEvent,
+} from "@plausible-analytics/tracker";
 import { useState } from "react";
 import { Button } from "@/components/Button";
 
-const { trackEvent } = Plausible({ domain: "ohlasy.info" });
+plausibleInit({ domain: "ohlasy.info" });
 
 export const SearchForm = () => {
   const [query, setQuery] = useState("");

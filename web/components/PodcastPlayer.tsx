@@ -1,7 +1,10 @@
 "use client";
 
+import {
+  init as plausibleInit,
+  track as trackEvent,
+} from "@plausible-analytics/tracker";
 import Image from "next/image";
-import Plausible from "plausible-tracker";
 import type { PodcastEpisode, PodcastMetadata } from "@/src/data/podcasts";
 import { tilde } from "@/src/utils";
 import { FullWidthCard } from "./FullWidthCard";
@@ -17,7 +20,7 @@ export const PodcastPlayer = ({
   showMetadata,
   t,
 }: PodcastPlayerProps) => {
-  const { trackEvent } = Plausible({ domain: "ohlasy.info" });
+  plausibleInit({ domain: "ohlasy.info" });
   return (
     <FullWidthCard>
       <div className="flex flex-col gap-7">
@@ -40,7 +43,7 @@ export const PodcastPlayer = ({
           className="w-full"
           src={t ? `${episode.url}#t=${t}` : episode.url}
           onPlay={() => {
-            trackEvent("Start Playback");
+            trackEvent("Start Playback", {});
           }}
         />
         <div className="flex flex-row flex-wrap gap-4 text-sm">

@@ -1,4 +1,7 @@
-import Plausible from "plausible-tracker";
+import {
+  init as plausibleInit,
+  track as trackEvent,
+} from "@plausible-analytics/tracker";
 import { type SubmitEvent, useState } from "react";
 import { Button } from "@/components/Button";
 import { type DeliveryType, useOrderSubmission } from "./actions";
@@ -11,11 +14,11 @@ type Props = {
 export function OrderForm({ itemId, onCancel = () => {} }: Props) {
   const { state, submit, pending } = useOrderSubmission();
   const [deliveryType, setDeliveryType] = useState<DeliveryType>("osobně");
-  const { trackEvent } = Plausible({ domain: "ohlasy.info" });
+  plausibleInit({ domain: "ohlasy.info" });
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    trackEvent("Shop Order");
+    trackEvent("Shop Order", {});
     submit(new FormData(event.currentTarget));
   };
 
