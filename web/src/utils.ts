@@ -1,4 +1,6 @@
 import Markdoc, { type Node } from "@markdoc/markdoc";
+import type { RoutingSchema } from "@ohlasy/backend/app";
+import { hc } from "hono/client";
 
 export function looksLikeBotEmail(email: string) {
   return (
@@ -60,3 +62,6 @@ export const Duration = {
 
 /** Filter out duplicates from an array, returns a new array */
 export const unique = <T>(a: T[]) => [...new Set(a)];
+
+/** Typed client for the backend service */
+export const backend = hc<RoutingSchema>("https://api.ohlasy.info");

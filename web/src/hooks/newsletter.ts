@@ -1,10 +1,9 @@
-import type { RoutingSchema } from "@ohlasy/backend/app";
 import {
   init as plausibleInit,
   track as trackEvent,
 } from "@plausible-analytics/tracker";
-import { hc } from "hono/client";
 import { useState } from "react";
+import { backend } from "@/src/utils";
 
 export type SubscriptionProps = {
   /** Address to subscribe */
@@ -18,8 +17,7 @@ export function useNewsletterSubscription() {
   async function subscribe({ email }: SubscriptionProps) {
     setState("subscribing");
     plausibleInit({ domain: "ohlasy.info" });
-    const client = hc<RoutingSchema>("https://api.ohlasy.info");
-    const response = await client.newsletter.subscribe.$post({
+    const response = await backend.newsletter.subscribe.$post({
       json: { email },
     });
     if (response.ok) {
