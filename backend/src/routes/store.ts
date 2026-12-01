@@ -10,12 +10,11 @@ export const routes = new Hono<Env>()
   //
   .get("/", async (c) => {
     const allBooks = await c.env.fetchAllBooks();
-    const formatted = JSON.stringify(allBooks.sort(sortByYear), null, 2);
     c.header(
       "Cache-Control",
       "public, s-maxage=86400, stale-while-revalidate=86400",
     );
-    return c.text(formatted, 200, { "Content-type": "application/json" });
+    return c.json(allBooks);
   })
 
   //
