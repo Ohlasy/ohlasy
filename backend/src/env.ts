@@ -1,5 +1,6 @@
 import type { Book } from "@ohlasy/core/books";
 import type { SavedOrder } from "@ohlasy/core/store";
+import type { Transaction } from "@ohlasy/core/transactions";
 import { fetchAllBooks, fetchBookById } from "./data/books.ts";
 import {
   createInvoice,
@@ -10,6 +11,7 @@ import {
 import { saveNewOrder } from "./data/orders.ts";
 import type { S3UploadProps } from "./data/s3.ts";
 import { uploadFileToS3 } from "./data/s3.ts";
+import { fetchAllTransactions } from "./data/transactions.ts";
 import {
   downloadSlackAttachment,
   sendSlackMessage,
@@ -24,7 +26,11 @@ type SlackEffects = {
   /** Send Slack message to given channel */
   sendSlackMessage(channel: string, text: string): Promise<void>;
 
-  /** Validate given Slack legacy verification token */
+  /**
+   * Validate given Slack legacy verification token
+   *
+   * TBD: Convert to simply `getToken` as with the API token below?
+   */
   validateSlackToken(token?: string): Promise<boolean>;
 
   /** Download private Slack attachment */
@@ -51,9 +57,18 @@ type StoreEffects = {
 type OtherEffects = {
   /** Upload file to our S3-like storage */
   uploadFileToS3(props: S3UploadProps): Promise<void>;
+
+  /** Fetch all financial transactions */
+  fetchAllTransactions(): Promise<Transaction[]>;
+
+  /** Get token needed to access authenticated routes */
+  getAPIAccessToken(): Promise<string | undefined>;
 };
 
 export type SideEffects = SlackEffects & StoreEffects & OtherEffects;
+
+// TBD: Or do we want a generic readEnv (key: string) => val function, perhaps typed?
+const getAPIAccessToken = async () => process.env.API_ACCESS_TOKEN;
 
 export const liveSideEffects: SideEffects = {
   // Slack
@@ -68,4 +83,6 @@ export const liveSideEffects: SideEffects = {
   saveNewOrder,
   // Others
   uploadFileToS3,
+  fetchAllTransactions,
+  getAPIAccessToken,
 };

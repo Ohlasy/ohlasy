@@ -5,6 +5,7 @@
   "exports": {
     "./books": "./src/books.ts",
     "./banners": "./src/banners.ts",
+    "./transactions": "./src/transactions.ts",
     "./store": "./src/store.ts"
   },
   "scripts": {

@@ -7,6 +7,18 @@ type RoutePaths<T> = T extends Hono<any, infer S, any> ? keyof S : never;
 export class HonoTester<Router extends Hono<Env>> {
   constructor(private routes: Router) {}
 
+  get({
+    route,
+    init = {},
+    env = {},
+  }: {
+    route: RoutePaths<Router>;
+    env?: Partial<SideEffects>;
+    init?: RequestInit;
+  }) {
+    return this.routes.request(route as string, init, env);
+  }
+
   postJson({
     route,
     body,
