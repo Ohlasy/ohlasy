@@ -54,21 +54,31 @@ type StoreEffects = {
   saveNewOrder(order: Omit<SavedOrder, "id">): Promise<SavedOrder>;
 };
 
+type MoneyEffects = {
+  /** Fetch all financial transactions */
+  fetchAllTransactions(): Promise<Transaction[]>;
+
+  /** Get Bearer token used to authenticate Fakturoid webhooks */
+  getFakturoidWebhookSecret(): Promise<string | undefined>;
+};
+
 type OtherEffects = {
   /** Upload file to our S3-like storage */
   uploadFileToS3(props: S3UploadProps): Promise<void>;
-
-  /** Fetch all financial transactions */
-  fetchAllTransactions(): Promise<Transaction[]>;
 
   /** Get token needed to access authenticated routes */
   getAPIAccessToken(): Promise<string | undefined>;
 };
 
-export type SideEffects = SlackEffects & StoreEffects & OtherEffects;
+export type SideEffects = SlackEffects &
+  StoreEffects &
+  MoneyEffects &
+  OtherEffects;
 
 // TBD: Or do we want a generic readEnv (key: string) => val function, perhaps typed?
 const getAPIAccessToken = async () => process.env.API_ACCESS_TOKEN;
+const getFakturoidWebhookSecret = async () =>
+  process.env.FAKTUROID_WEBHOOK_SECRET;
 
 export const liveSideEffects: SideEffects = {
   // Slack
@@ -81,8 +91,10 @@ export const liveSideEffects: SideEffects = {
   createInvoicingSubject,
   createInvoice,
   saveNewOrder,
+  // Money
+  fetchAllTransactions,
+  getFakturoidWebhookSecret,
   // Others
   uploadFileToS3,
-  fetchAllTransactions,
   getAPIAccessToken,
 };
