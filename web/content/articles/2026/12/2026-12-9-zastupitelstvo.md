@@ -7,7 +7,7 @@ cover-photo: https://i.ohlasy.info/i/68a01404.jpg
 
 *Druhé zasedání nově zvoleného boskovického zastupitelstva se konalo v úterý 8\. prosince v zámeckém skleníku. A bylo dlouhé – trvalo víc než čtyři hodiny.*
 
-{% youtube_video id="dYwG5xvnyLo" /%}
+{% youtube_video id="tkliJhijS9E" /%}
 
 V úvodu jednání navrhla bývalá starostka Jana Syrovátková (Změna 22\) zařadit do programu oproti původnímu plánu jeden nový bod, a sice aby rada města přenesla na zastupitelstvo část svých pravomocí týkajících se výstavby bytových domů za nemocnicí. Část koalice sice tento opoziční návrh podpořila, ale na většinu to nestačilo a tento samostatný bod nebyl do programu zařazen.
 
