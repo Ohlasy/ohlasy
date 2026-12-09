@@ -1,10 +1,8 @@
 /** biome-ignore-all lint/complexity/useLiteralKeys: We prefer the keys to be consistent */
 
-import type { Book } from "@ohlasy/core/books";
-import type { IncomingOrder, SavedOrder } from "@ohlasy/core/store";
+import type { SavedOrder } from "@ohlasy/core/store";
 import z from "zod";
-import type { InvoiceLine } from "../fakturoid.ts";
-import { createRecord } from "./airtable.ts";
+import { createRecord } from "../services/airtable.ts";
 
 /** Order fields as stored in the DB */
 type SavedOrderDBFields = z.infer<typeof savedOrderDBFields>;
@@ -57,22 +55,3 @@ export const saveNewOrder = (order: Omit<SavedOrder, "id">) =>
     decoder: (fields) => decodeOrder(savedOrderDBFields.parse(fields)),
     fields: encodeOrder(order),
   });
-
-export const buildInvoiceLines = (
-  book: Pick<Book, "title" | "price">,
-  order: Pick<IncomingOrder, "deliveryType" | "itemCount">,
-): InvoiceLine[] => {
-  const bookLine: InvoiceLine = {
-    name: `Kniha ${book.title}`,
-    quantity: order.itemCount.toString(),
-    unit_name: "ks",
-    unit_price: String(book.price),
-  };
-  const postLine: InvoiceLine = {
-    name: "Poštovné a balné",
-    quantity: "1",
-    unit_name: "ks",
-    unit_price: "100",
-  };
-  return order.deliveryType === "poštou" ? [bookLine, postLine] : [bookLine];
-};

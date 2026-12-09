@@ -2,7 +2,7 @@
 
 import type { Book } from "@ohlasy/core/books";
 import z from "zod";
-import { fetchAllRecords } from "./airtable.ts";
+import { fetchAllRecords } from "../services/airtable.ts";
 
 type BookFields = z.infer<typeof bookFields>;
 const bookFields = z.object({

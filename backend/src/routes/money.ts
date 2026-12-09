@@ -1,10 +1,23 @@
 import { zValidator } from "@hono/zod-validator";
+import { newInvoiceSchema } from "@ohlasy/core/fakturoid";
 import { sortByDate } from "@ohlasy/core/transactions";
 import { Hono } from "hono";
 import { bearerAuth } from "hono/bearer-auth";
+import z from "zod";
 import type { Env } from "../env.ts";
-import { paidInvoiceWebhookPayloadSchema } from "../fakturoid.ts";
 import { authTokensMatch } from "../utils.ts";
+
+/** https://www.fakturoid.cz/api/v3/webhooks#payload-content */
+export const paidInvoiceWebhookPayloadSchema = z.object({
+  webhook_id: z.number(),
+  event_name: z.literal("invoice_paid"),
+  body: z.object({
+    invoice: newInvoiceSchema,
+    payment: z.object({
+      amount: z.string(),
+    }),
+  }),
+});
 
 export const routes = new Hono<Env>()
   // Get all financial transactions

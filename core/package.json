@@ -6,6 +6,7 @@
     "./books": "./src/books.ts",
     "./banners": "./src/banners.ts",
     "./transactions": "./src/transactions.ts",
+    "./fakturoid": "./src/fakturoid.ts",
     "./store": "./src/store.ts"
   },
   "scripts": {

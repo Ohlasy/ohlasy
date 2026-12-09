@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { getAllBanners } from "./data/banners.ts";
+import { getAllBanners } from "./db/banners.ts";
 import type { Env } from "./env.ts";
 import { routes as analyticsRoutes } from "./routes/analytics.ts";
 import { routes as moneyRoutes } from "./routes/money.ts";

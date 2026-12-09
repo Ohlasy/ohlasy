@@ -36,15 +36,3 @@ export const newSubjectSchema = z.object({
 export const existingSubjectSchema = newSubjectSchema.extend({
   id: z.number(),
 });
-
-/** https://www.fakturoid.cz/api/v3/webhooks#payload-content */
-export const paidInvoiceWebhookPayloadSchema = z.object({
-  webhook_id: z.number(),
-  event_name: z.literal("invoice_paid"),
-  body: z.object({
-    invoice: newInvoiceSchema,
-    payment: z.object({
-      amount: z.string(),
-    }),
-  }),
-});

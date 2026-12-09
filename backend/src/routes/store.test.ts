@@ -3,7 +3,7 @@ import test from "node:test";
 import type { Book } from "@ohlasy/core/books";
 import type { IncomingOrder } from "@ohlasy/core/store";
 import { HonoTester } from "../testing.ts";
-import { routes } from "./store.ts";
+import { buildInvoiceLines, routes } from "./store.ts";
 
 const tester = new HonoTester(routes);
 const noop = async () => {};
@@ -106,6 +106,39 @@ test("Accept valid order", async () => {
     createdOrderId: 456,
     publicInvoiceUrl: "invoice_url",
   });
+});
+
+test("Build invoice from order", () => {
+  const invoice = buildInvoiceLines(sampleBook, sampleValidOrder);
+  assert.deepStrictEqual(invoice, [
+    {
+      name: "Kniha Příběhy z ghetta",
+      quantity: "2",
+      unit_name: "ks",
+      unit_price: "350",
+    },
+    {
+      name: "Poštovné a balné",
+      quantity: "1",
+      unit_name: "ks",
+      unit_price: "100",
+    },
+  ]);
+});
+
+test("Skip postage on non-delivery orders", () => {
+  const invoice = buildInvoiceLines(sampleBook, {
+    ...sampleValidOrder,
+    deliveryType: "osobně",
+  });
+  assert.deepStrictEqual(invoice, [
+    {
+      name: "Kniha Příběhy z ghetta",
+      quantity: "2",
+      unit_name: "ks",
+      unit_price: "350",
+    },
+  ]);
 });
 
 const sampleBook: Book = {

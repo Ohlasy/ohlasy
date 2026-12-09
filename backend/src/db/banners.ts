@@ -2,7 +2,7 @@
 
 import type { Banner } from "@ohlasy/core/banners";
 import z from "zod";
-import { fetchAllRecords } from "./airtable.ts";
+import { fetchAllRecords } from "../services/airtable.ts";
 
 type BannerFields = z.infer<typeof bannerFields>;
 const bannerFields = z.object({

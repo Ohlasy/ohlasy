@@ -2,7 +2,7 @@
 
 import type { Transaction } from "@ohlasy/core/transactions";
 import z from "zod";
-import { fetchAllRecords } from "./airtable.ts";
+import { fetchAllRecords } from "../services/airtable.ts";
 
 export type TransactionFields = z.infer<typeof transactionFields>;
 export const transactionFields = z.object({

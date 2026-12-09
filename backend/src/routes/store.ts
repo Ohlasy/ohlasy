@@ -1,7 +1,8 @@
 import { zValidator } from "@hono/zod-validator";
-import { incomingOrderSchema } from "@ohlasy/core/store";
+import type { Book } from "@ohlasy/core/books";
+import type { InvoiceLine } from "@ohlasy/core/fakturoid";
+import { type IncomingOrder, incomingOrderSchema } from "@ohlasy/core/store";
 import { Hono } from "hono";
-import { buildInvoiceLines } from "../data/orders.ts";
 import type { Env } from "../env.ts";
 
 export const routes = new Hono<Env>()
@@ -105,3 +106,22 @@ export const routes = new Hono<Env>()
       201,
     );
   });
+
+export const buildInvoiceLines = (
+  book: Pick<Book, "title" | "price">,
+  order: Pick<IncomingOrder, "deliveryType" | "itemCount">,
+): InvoiceLine[] => {
+  const bookLine: InvoiceLine = {
+    name: `Kniha ${book.title}`,
+    quantity: order.itemCount.toString(),
+    unit_name: "ks",
+    unit_price: String(book.price),
+  };
+  const postLine: InvoiceLine = {
+    name: "Poštovné a balné",
+    quantity: "1",
+    unit_name: "ks",
+    unit_price: "100",
+  };
+  return order.deliveryType === "poštou" ? [bookLine, postLine] : [bookLine];
+};

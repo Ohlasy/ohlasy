@@ -4,7 +4,6 @@
 // Subjects
 //
 
-import z from "zod";
 import {
   existingInvoiceSchema,
   existingSubjectSchema,
@@ -12,7 +11,8 @@ import {
   type NewSubject,
   type SavedInvoice,
   type SavedSubject,
-} from "../fakturoid.ts";
+} from "@ohlasy/core/fakturoid";
+import z from "zod";
 
 export async function createInvoicingSubject(
   subject: NewSubject,
