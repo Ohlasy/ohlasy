@@ -30,8 +30,9 @@ export const routes = new Hono<Env>()
       verifyToken: async (token, c) =>
         authTokensMatch(token, await c.env.getFakturoidWebhookSecret()),
     }),
+    zValidator("json", paidInvoiceWebhookPayloadSchema),
     async (c) => {
-      console.log(await c.req.text());
+      console.log(JSON.stringify(c.req.valid("json"), null, 2));
       return c.text("Nice, thank you!");
     },
   );
