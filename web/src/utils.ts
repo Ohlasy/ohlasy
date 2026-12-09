@@ -64,4 +64,6 @@ export const Duration = {
 export const unique = <T>(a: T[]) => [...new Set(a)];
 
 /** Typed client for the backend service */
-export const backend = hc<RoutingSchema>("https://api.ohlasy.info");
+export const backend = hc<RoutingSchema>(
+  process.env.NEXT_PUBLIC_BACKEND_URL ?? "https://api.ohlasy.info",
+);

@@ -14,7 +14,11 @@ export const app = new Hono<Env>();
 app.use(
   "*",
   cors({
-    origin: ["https://ohlasy.info", "https://www.ohlasy.info"],
+    origin: [
+      "https://ohlasy.info",
+      "https://www.ohlasy.info",
+      "http://localhost:3000",
+    ],
     allowMethods: ["POST", "GET", "OPTIONS"],
     allowHeaders: ["Content-Type"],
   }),
