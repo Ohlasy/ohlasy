@@ -5,16 +5,18 @@
 //
 
 import z from "zod";
-
-export type NewInvoicingSubject = {
-  name: string;
-  email: string;
-  phone: string;
-};
+import {
+  existingInvoiceSchema,
+  existingSubjectSchema,
+  type NewInvoice,
+  type NewSubject,
+  type SavedInvoice,
+  type SavedSubject,
+} from "../fakturoid.ts";
 
 export async function createInvoicingSubject(
-  subject: NewInvoicingSubject,
-): Promise<number> {
+  subject: NewSubject,
+): Promise<SavedSubject> {
   const bearerToken = await getBearerTokenFromEnv();
   const response = await fetch(
     "https://app.fakturoid.cz/api/v3/accounts/ohlasyzs/subjects.json",
@@ -34,31 +36,16 @@ export async function createInvoicingSubject(
     );
   }
 
-  const responseSchema = z.object({ id: z.number() });
-  return await response
-    .json()
-    .then(responseSchema.parse)
-    .then((r) => r.id);
+  return await response.json().then(existingSubjectSchema.parse);
 }
 
 //
 // Invoices
 //
 
-export type InvoiceLine = {
-  name: string;
-  quantity: string;
-  unit_name: string;
-  unit_price: string;
-};
-
-export type NewInvoice = {
-  subject_id: number;
-  lines: InvoiceLine[];
-  tags?: string[];
-};
-
-export async function createInvoice(invoiceData: NewInvoice): Promise<string> {
+export async function createInvoice(
+  invoiceData: NewInvoice,
+): Promise<SavedInvoice> {
   const bearerToken = await getBearerTokenFromEnv();
 
   const response = await fetch(
@@ -83,18 +70,11 @@ export async function createInvoice(invoiceData: NewInvoice): Promise<string> {
     throw new Error("Created invoice is missing the Location header.");
   }
 
-  const invoiceSchema = z.object({
-    public_html_url: z.string(),
-  });
-
-  const publicUrl = await fetch(invoiceUrl, {
+  return await fetch(invoiceUrl, {
     headers: { Authorization: `Bearer ${bearerToken}` },
   })
     .then((response) => response.json())
-    .then(invoiceSchema.parse)
-    .then((invoice) => invoice.public_html_url);
-
-  return publicUrl;
+    .then(existingInvoiceSchema.parse);
 }
 
 //

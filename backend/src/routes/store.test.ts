@@ -84,12 +84,17 @@ test("Accept valid order", async () => {
           email: sampleValidOrder.deliveryEmail,
           phone: sampleValidOrder.deliveryPhone,
         });
-        return 12;
+        return { ...subject, id: 12 };
       },
       async createInvoice(invoice) {
         // Invoice lines are already tested elsewhere, so keep it simple
         assert.strictEqual(invoice.subject_id, 12);
-        return "invoice_url";
+        return {
+          ...invoice,
+          id: 123,
+          public_html_url: "invoice_url",
+          pdf_url: "foo.pdf",
+        };
       },
       async saveNewOrder(order) {
         return { ...order, id: 456 };

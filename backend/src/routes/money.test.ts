@@ -1,5 +1,6 @@
 import assert from "node:assert";
 import test, { suite } from "node:test";
+import type { SavedInvoice } from "../fakturoid.ts";
 import { HonoTester } from "../testing.ts";
 import { routes } from "./money.ts";
 
@@ -54,10 +55,18 @@ suite("Paid invoice webhook", () => {
         event_name: "invoice_paid",
         body: {
           invoice: {
-            id: 456,
-            pdf_url: "https://foo",
-            lines: [{ name: "bar" }],
-          },
+            id: 1,
+            subject_id: 456,
+            tags: [],
+            pdf_url: "https://foo.pdf",
+            public_html_url: "https://foo",
+            lines: [
+              {
+                name: "foo",
+                unit_price: "100",
+              },
+            ],
+          } as SavedInvoice,
           payment: {
             amount: "42",
           },

@@ -3,8 +3,8 @@
 import type { Book } from "@ohlasy/core/books";
 import type { IncomingOrder, SavedOrder } from "@ohlasy/core/store";
 import z from "zod";
+import type { InvoiceLine } from "../fakturoid.ts";
 import { createRecord } from "./airtable.ts";
-import type { InvoiceLine } from "./fakturoid.ts";
 
 /** Order fields as stored in the DB */
 type SavedOrderDBFields = z.infer<typeof savedOrderDBFields>;

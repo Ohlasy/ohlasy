@@ -14,6 +14,7 @@ const samplePayload = {
   body: {
     invoice: {
       id: 93,
+      subject_id: 12,
       custom_id: null,
       document_type: "invoice",
       lines: [

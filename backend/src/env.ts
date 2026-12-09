@@ -2,16 +2,17 @@ import type { Book } from "@ohlasy/core/books";
 import type { SavedOrder } from "@ohlasy/core/store";
 import type { Transaction } from "@ohlasy/core/transactions";
 import { fetchAllBooks, fetchBookById } from "./data/books.ts";
-import {
-  createInvoice,
-  createInvoicingSubject,
-  type NewInvoice,
-  type NewInvoicingSubject,
-} from "./data/fakturoid.ts";
+import { createInvoice, createInvoicingSubject } from "./data/fakturoid.ts";
 import { saveNewOrder } from "./data/orders.ts";
 import type { S3UploadProps } from "./data/s3.ts";
 import { uploadFileToS3 } from "./data/s3.ts";
 import { fetchAllTransactions } from "./data/transactions.ts";
+import type {
+  NewInvoice,
+  NewSubject,
+  SavedInvoice,
+  SavedSubject,
+} from "./fakturoid.ts";
 import {
   downloadSlackAttachment,
   sendSlackMessage,
@@ -44,11 +45,11 @@ type StoreEffects = {
   /** Get book by database ID */
   fetchBookById(bookId: string): Promise<Book | undefined>;
 
-  /** Create new invoicing subject, returns new subject ID */
-  createInvoicingSubject(subject: NewInvoicingSubject): Promise<number>;
+  /** Create new invoicing subject */
+  createInvoicingSubject(subject: NewSubject): Promise<SavedSubject>;
 
-  /** Create new invoice, returns public invoice URL */
-  createInvoice(invoiceData: NewInvoice): Promise<string>;
+  /** Create new invoice */
+  createInvoice(invoiceData: NewInvoice): Promise<SavedInvoice>;
 
   /** Save new order to database */
   saveNewOrder(order: Omit<SavedOrder, "id">): Promise<SavedOrder>;

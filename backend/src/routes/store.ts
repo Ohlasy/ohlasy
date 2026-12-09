@@ -50,7 +50,7 @@ export const routes = new Hono<Env>()
     }
 
     // Create invoicing subject
-    const invoicingSubjectId = await c.env
+    const newSubject = await c.env
       .createInvoicingSubject({
         name: order.deliveryName,
         email: order.deliveryEmail,
@@ -58,7 +58,7 @@ export const routes = new Hono<Env>()
       })
       .catch(() => null);
 
-    if (!invoicingSubjectId) {
+    if (!newSubject) {
       await reportError(
         `Někdo si právě objednával v našem e-shopu (${order.deliveryEmail}), ale nepodařilo se nám založit kontakt ve Fakturoidu.`,
       );
@@ -66,15 +66,15 @@ export const routes = new Hono<Env>()
     }
 
     // Create invoice
-    const invoiceUrl = await c.env
+    const newInvoice = await c.env
       .createInvoice({
         lines: buildInvoiceLines(book, order),
-        subject_id: invoicingSubjectId,
+        subject_id: newSubject.id,
         tags: ["knihy"],
       })
       .catch(() => null);
 
-    if (!invoiceUrl) {
+    if (!newInvoice) {
       await reportError(
         `Někdo si právě objednával v našem e-shopu (${order.deliveryEmail}), ale nepodařilo se nám založit fakturu ve Fakturoidu.`,
       );
@@ -83,7 +83,11 @@ export const routes = new Hono<Env>()
 
     // Save new order to the database
     const savedOrder = await c.env
-      .saveNewOrder({ ...order, status: "nová", invoiceUrl })
+      .saveNewOrder({
+        ...order,
+        status: "nová",
+        invoiceUrl: newInvoice.public_html_url,
+      })
       .catch(() => null);
 
     if (!savedOrder) {
@@ -94,7 +98,10 @@ export const routes = new Hono<Env>()
     }
 
     return c.json(
-      { createdOrderId: savedOrder.id, publicInvoiceUrl: invoiceUrl },
+      {
+        createdOrderId: savedOrder.id,
+        publicInvoiceUrl: newInvoice.public_html_url,
+      },
       201,
     );
   });
