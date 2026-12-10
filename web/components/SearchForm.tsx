@@ -1,26 +1,19 @@
 "use client";
 
-import {
-  init as plausibleInit,
-  track as trackEvent,
-} from "@plausible-analytics/tracker";
 import { useState } from "react";
 import { Button } from "@/components/Button";
+import { trackCustomGoal } from "@/src/data/plausible-client";
 
 export const SearchForm = () => {
   const [query, setQuery] = useState("");
   const handleSubmit = (event: React.SyntheticEvent) => {
-    plausibleInit({ domain: "ohlasy.info" });
-    trackEvent("Site Search", {
-      props: { query },
+    trackCustomGoal("Site Search", () => {
       // Only navigate away after the event is logged
       // to make sure we don’t interrupt it.
-      callback: () => {
-        const localizedQuery = `${query} site:ohlasy.info`;
-        window.location.href =
-          "https://www.google.cz/search?" +
-          new URLSearchParams({ q: localizedQuery });
-      },
+      const localizedQuery = `${query} site:ohlasy.info`;
+      window.location.href =
+        "https://www.google.cz/search?" +
+        new URLSearchParams({ q: localizedQuery });
     });
     event.preventDefault();
   };

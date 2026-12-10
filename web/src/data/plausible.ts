@@ -1,7 +1,11 @@
 import { getAllArticles } from "@/src/article";
 import { getArticlePath } from "@/src/routing";
 import { articleRoot } from "@/src/server-utils";
-import { backend } from "../utils";
+import { backend } from "@/src/utils";
+
+//
+// Top Articles
+//
 
 export type TopArticles = { path: string; title?: string }[];
 
@@ -26,11 +30,3 @@ export async function getTopArticles(): Promise<TopArticles> {
       .slice(0, 10)
   );
 }
-
-export type PlausibleCustomGoal = {
-  name: "Internal Link";
-  type: string;
-};
-
-export const plausibleEventClass = ({ type }: PlausibleCustomGoal) =>
-  `plausible-event-name=Internal+Link plausible-event-type=${type}`;

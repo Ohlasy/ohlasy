@@ -1,8 +1,5 @@
-import {
-  init as plausibleInit,
-  track as trackEvent,
-} from "@plausible-analytics/tracker";
 import { useState } from "react";
+import { trackCustomGoal } from "@/src/data/plausible-client";
 import { backend } from "@/src/utils";
 
 export function useNewsletterSubscription() {
@@ -11,12 +8,11 @@ export function useNewsletterSubscription() {
 
   async function subscribe(email: string) {
     setState("subscribing");
-    plausibleInit({ domain: "ohlasy.info" });
     const response = await backend.newsletter.subscribe.$post({
       json: { email },
     });
     if (response.ok) {
-      trackEvent("Newsletter Subscribe", {});
+      trackCustomGoal("Newsletter Subscribe");
       setState("subscribed");
     } else {
       setState("failed");

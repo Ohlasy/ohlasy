@@ -7,8 +7,8 @@ import { SectionDivider } from "@/components/SectionDivider";
 import { ShortsBox } from "@/components/ShortsBox";
 import { compareByDate, getAllArticles, type Metadata } from "@/src/article";
 import { getAllAuthors } from "@/src/data/authors";
-import type { TopArticles } from "@/src/data/plausible";
-import { getTopArticles, plausibleEventClass } from "@/src/data/plausible";
+import { getTopArticles, type TopArticles } from "@/src/data/plausible";
+import { customGoalTrackingClass } from "@/src/data/plausible-client";
 import { getAllShorts } from "@/src/data/shorts";
 import { RouteTo } from "@/src/routing";
 import {
@@ -129,10 +129,7 @@ const TopArticleBox = ({ topArticles, banner }: TopArticleBoxProps) => (
             </span>
             <div className="typo-link">
               <Link
-                className={plausibleEventClass({
-                  name: "Internal Link",
-                  type: "top-articles-box",
-                })}
+                className={customGoalTrackingClass("Internal Link")}
                 href={entry.path}
               >
                 {tilde(entry.title!)}

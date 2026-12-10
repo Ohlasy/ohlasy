@@ -1,10 +1,7 @@
 import type { DeliveryType } from "@ohlasy/core/store";
-import {
-  init as plausibleInit,
-  track as trackEvent,
-} from "@plausible-analytics/tracker";
 import { type SubmitEvent, useState } from "react";
 import { Button } from "@/components/Button";
+import { trackCustomGoal } from "@/src/data/plausible-client";
 import { useOrderSubmission } from "./actions";
 
 type Props = {
@@ -18,8 +15,7 @@ export function OrderForm({ itemId, onCancel = () => {} }: Props) {
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    plausibleInit({ domain: "ohlasy.info" });
-    trackEvent("Shop Order", {});
+    trackCustomGoal("Shop Order");
     submit(new FormData(event.currentTarget));
   };
 

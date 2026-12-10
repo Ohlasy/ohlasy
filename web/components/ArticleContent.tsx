@@ -2,7 +2,7 @@ import Markdoc from "@markdoc/markdoc";
 import Image from "next/image";
 import { default as NextLink } from "next/link";
 import React from "react";
-import { plausibleEventClass } from "@/src/data/plausible";
+import { customGoalTrackingClass } from "@/src/data/plausible-client";
 import { getImageSrcSet } from "@/src/imgproxy";
 import { defaultMarkdocConfig } from "@/src/markdoc";
 import { siteUrl } from "@/src/routing";
@@ -47,10 +47,7 @@ const Link = ({ href, children }: { href: string; children: string }) => {
     return (
       <NextLink
         href={href.replace(siteUrl, "")}
-        className={plausibleEventClass({
-          name: "Internal Link",
-          type: "article-content",
-        })}
+        className={customGoalTrackingClass("Internal Link")}
       >
         {children}
       </NextLink>
