@@ -56,6 +56,7 @@ suite("Paid invoice webhook", () => {
         body: {
           invoice: {
             id: 1,
+            number: "123",
             subject_id: 456,
             tags: [],
             pdf_url: "https://foo.pdf",
@@ -78,7 +79,7 @@ suite("Paid invoice webhook", () => {
           assert.strictEqual(channel, "C08S7L477TP");
           assert.strictEqual(
             msg,
-            "💰 Faktura <https://foo|1> (foo) úspěšně zaplacena!",
+            "💰 Faktura <https://foo|123> úspěšně zaplacena!",
           );
         },
       },

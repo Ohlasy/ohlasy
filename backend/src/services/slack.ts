@@ -5,6 +5,11 @@ const requestAuthToken = process.env.SLACK_VERIFICATION_TOKEN;
 
 const client = new WebClient(apiToken);
 
+/**
+ * Send message to given channel
+ *
+ * The bot whose token we use has to be in the channel.
+ */
 export const sendSlackMessage = async (channel: string, text: string) => {
   const response = await client.chat.postMessage({
     channel,

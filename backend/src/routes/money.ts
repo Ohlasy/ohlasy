@@ -49,7 +49,7 @@ export const routes = new Hono<Env>()
       const { invoice } = body;
       await c.env.sendSlackMessage(
         "C08S7L477TP",
-        `💰 Faktura <${invoice.public_html_url}|${invoice.custom_id ?? invoice.id}> (${invoice.lines[0].name}) úspěšně zaplacena!`,
+        `💰 Faktura <${invoice.public_html_url}|${invoice.number ?? invoice.id}> úspěšně zaplacena!`,
       );
       return c.text("Nice, thank you!");
     },
