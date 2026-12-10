@@ -4,12 +4,10 @@ import { BannerBox } from "@/components/BannerBox";
 import { FundraisingBox } from "@/components/FundraisingBox";
 import { PreviewNest } from "@/components/PreviewNest";
 import { SectionDivider } from "@/components/SectionDivider";
-import { ShortsBox } from "@/components/ShortsBox";
 import { compareByDate, getAllArticles, type Metadata } from "@/src/article";
 import { getAllAuthors } from "@/src/data/authors";
 import { getTopArticles, type TopArticles } from "@/src/data/plausible";
 import { customGoalTrackingClass } from "@/src/data/plausible-client";
-import { getAllShorts } from "@/src/data/shorts";
 import { RouteTo } from "@/src/routing";
 import {
   backend,
@@ -27,7 +25,6 @@ const Page = async () => {
     .$get()
     .then((r) => r.json())
     .then(shuffleInPlace);
-  const shorts = await getAllShorts();
   const topArticles = await getTopArticles();
   const articles = getAllArticles("content/articles").sort(compareByDate);
   const authors = await getAllAuthors();
@@ -59,9 +56,6 @@ const Page = async () => {
         aboveFold={true}
         authors={authors}
       />
-
-      <SectionDivider>krátce</SectionDivider>
-      <ShortsBox shorts={shorts} />
 
       <SectionDivider>podpořte nás</SectionDivider>
       <FundraisingBox />
