@@ -23,6 +23,7 @@ export const newInvoiceSchema = z.object({
 
 export const existingInvoiceSchema = newInvoiceSchema.extend({
   id: z.number(),
+  custom_id: z.string().nullish(),
   pdf_url: z.url(),
   public_html_url: z.url(),
 });

@@ -74,6 +74,13 @@ suite("Paid invoice webhook", () => {
       },
       env: {
         getFakturoidWebhookSecret: async () => "secret",
+        sendSlackMessage: async (channel, msg) => {
+          assert.strictEqual(channel, "C08S7L477TP");
+          assert.strictEqual(
+            msg,
+            "💰 Faktura <https://foo|1> (foo) úspěšně zaplacena!",
+          );
+        },
       },
     });
     assert.strictEqual(res.status, 200);
