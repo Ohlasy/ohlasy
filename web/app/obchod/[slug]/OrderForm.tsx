@@ -156,25 +156,6 @@ const DeliveryTypeSelect = ({
           <input
             type="radio"
             name="deliveryType"
-            value="osobně"
-            onClick={() => onChange("osobně")}
-            id="orderPersonal"
-            disabled={pending}
-            defaultChecked
-          />
-          <label htmlFor="orderPersonal">Osobní donáška po Boskovicích</label>
-        </div>
-        <p className="text-sm ml-5">
-          Knihu zaplatíte online, po zaplacení vám ji doneseme na adresu v
-          Boskovicích.
-        </p>
-      </div>
-
-      <div className="flex flex-col">
-        <div className="flex flex-row gap-2 items-center">
-          <input
-            type="radio"
-            name="deliveryType"
             onClick={() => onChange("knihkupectví")}
             value="knihkupectví"
             id="orderBookstore"
