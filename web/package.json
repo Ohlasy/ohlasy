@@ -9,7 +9,7 @@
     "test:e2e": "next build && tsx --test 'src/end-to-end-tests.ts'"
   },
   "dependencies": {
-    "@markdoc/markdoc": "^0.5.14",
+    "@markdoc/markdoc": "^0.7.0",
     "@plausible-analytics/tracker": "^0.4.7",
     "clsx": "^2.1.1",
     "gray-matter": "^4.0.3",
