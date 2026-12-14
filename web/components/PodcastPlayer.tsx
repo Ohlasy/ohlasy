@@ -37,6 +37,7 @@ export const PodcastPlayer = ({
         <audio
           controls
           className="w-full"
+          preload="none"
           src={t ? `${episode.url}#t=${t}` : episode.url}
           onPlay={() => {
             trackCustomGoal("Start Playback");
