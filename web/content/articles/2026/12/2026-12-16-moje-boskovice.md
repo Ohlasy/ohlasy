@@ -1,5 +1,5 @@
 ---
-title: "Moje Boskovice: Monika 	Šindelková a jeden anonym"
+title: "Moje Boskovice: Monika Šindelková a jeden anonym"
 author: Tomáš Trumpeš
 category: seriály
 serial: moje-boskovice
