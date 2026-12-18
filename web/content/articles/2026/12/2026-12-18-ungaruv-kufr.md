@@ -7,7 +7,7 @@ category: názory a komentáře
 
 *Spisovatel Hermann Ungar (1893–1929) patří k nejvýraznějším boskovickým rodákům. O nové knize, v níž jeho vnučka pátrá po stopách rodinné historie, pro Ohlasy napsal Jan Bařinka.*
 
-{% photo src="https://i.ohlasy.info/i/a1d79979.png" caption="Autorka kniha Vicky Unwin a český vydavatel Václav Cikán" author="Oto Matal" width=2048 height=1365 /%}
+{% photo src="https://i.ohlasy.info/i/a1d79979.png" caption="Autorka knihy Vicky Unwin a vydavatel českého překladu Václav Cikán" author="Oto Matal" width=2048 height=1365 /%}
 
 Poté, co se Literární čajovna Hermanna Ungara v minulých letech rozhodla vydat dva tituly z pera tohoto boskovického autora, [*Chlapce a vrahy*](https://www.hrnek.eu/chlapci-a-vrazi-hermann-ungar/) a [*Zmrzačení*](https://www.hrnek.eu/zmrzaceni-hermann-ungar/), a splatit tak pomyslný dluh za dlouhodobé užívání jeho jména ve svém názvu, připravila si na letošek snad ještě unikátnější počin. Je jím kniha [*Chlapec z Boskovic: Otcův tajný život*](https://www.hrnek.eu/chlapec-z-boskovic--otcuv-tajny-zivot---vicky-unwin/), kterou napsala Ungarova vnučka Vicky Unwin a vydává se v ní po stopách vlastní rodinné historie.
 
