@@ -1,6 +1,5 @@
-import type { Banner } from "@ohlasy/core/banners";
 import Link from "next/link";
-import { BannerBox } from "@/components/BannerBox";
+import { BannerSlot } from "@/components/Banners";
 import { FundraisingBox } from "@/components/FundraisingBox";
 import { PreviewNest } from "@/components/PreviewNest";
 import { SectionDivider } from "@/components/SectionDivider";
@@ -9,22 +8,13 @@ import { getAllAuthors } from "@/src/data/authors";
 import { getTopArticles, type TopArticles } from "@/src/data/plausible";
 import { customGoalTrackingClass } from "@/src/data/plausible-client";
 import { RouteTo } from "@/src/routing";
-import {
-  backend,
-  endlessGeneratorOf,
-  shuffleInPlace,
-  tilde,
-} from "@/src/utils";
+import { shuffleInPlace, tilde } from "@/src/utils";
 
 // Revalidate this page every 5 minutes
 export const revalidate = 300;
 
 /** Home page */
 const Page = async () => {
-  const banners = await backend.banners
-    .$get()
-    .then((r) => r.json())
-    .then(shuffleInPlace);
   const topArticles = await getTopArticles();
   const articles = getAllArticles("content/articles").sort(compareByDate);
   const authors = await getAllAuthors();
@@ -44,56 +34,38 @@ const Page = async () => {
   const opinions = filterCategory("názory a komentáře");
   const podcast = filterCategory("podcast");
   const serials = filterCategory("seriály");
-  const bannerGenerator = endlessGeneratorOf(banners);
-  const getNextBanner = () => bannerGenerator.next().value;
 
   return (
     <div>
       {/* Most recent */}
       <PreviewNest
         articles={mostRecentArticles}
-        getBanner={getNextBanner}
         aboveFold={true}
         authors={authors}
+        bannerIndex={0}
       />
 
       <SectionDivider>podpořte nás</SectionDivider>
       <FundraisingBox />
 
       <SectionDivider>názory &amp; komentáře</SectionDivider>
-      <PreviewNest
-        articles={opinions}
-        getBanner={getNextBanner}
-        authors={authors}
-      />
+      <PreviewNest articles={opinions} authors={authors} bannerIndex={1} />
 
       <SectionDivider>
         <a href={RouteTo.podcasts}>podcasty</a>
       </SectionDivider>
-      <PreviewNest
-        articles={podcast}
-        getBanner={getNextBanner}
-        authors={authors}
-      />
+      <PreviewNest articles={podcast} authors={authors} bannerIndex={2} />
 
       <SectionDivider>nejčtenější články</SectionDivider>
-      <TopArticleBox topArticles={topArticles} banner={getNextBanner()} />
+      <TopArticleBox topArticles={topArticles} />
 
       <SectionDivider>seriály</SectionDivider>
-      <PreviewNest
-        articles={serials}
-        getBanner={getNextBanner}
-        authors={authors}
-      />
+      <PreviewNest articles={serials} authors={authors} bannerIndex={3} />
 
       <SectionDivider>
         vybíráme z <a href={RouteTo.archive}>archivu</a>
       </SectionDivider>
-      <PreviewNest
-        articles={archive}
-        getBanner={getNextBanner}
-        authors={authors}
-      />
+      <PreviewNest articles={archive} authors={authors} bannerIndex={4} />
     </div>
   );
 };
@@ -104,10 +76,9 @@ const Page = async () => {
 
 export type TopArticleBoxProps = {
   topArticles: TopArticles;
-  banner: Banner;
 };
 
-const TopArticleBox = ({ topArticles, banner }: TopArticleBoxProps) => (
+const TopArticleBox = ({ topArticles }: TopArticleBoxProps) => (
   <div className="grid lg:grid-cols-3 gap-7">
     <ol className="col-span-2 grid md:grid-cols-2 gap-7">
       {topArticles
@@ -133,7 +104,7 @@ const TopArticleBox = ({ topArticles, banner }: TopArticleBoxProps) => (
         ))}
     </ol>
     <div className="max-lg:hidden">
-      <BannerBox banner={banner} />
+      <BannerSlot index={5} />
     </div>
   </div>
 );

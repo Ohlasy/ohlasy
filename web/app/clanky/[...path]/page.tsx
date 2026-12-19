@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArticleContent } from "@/components/ArticleContent";
-import { BannerBox } from "@/components/BannerBox";
+import { BannerSlot } from "@/components/Banners";
 import { PreviewNest } from "@/components/PreviewNest";
 import { SectionDivider } from "@/components/SectionDivider";
 import { type Article, compareByDate, readArticle } from "@/src/article";
@@ -15,7 +15,7 @@ import {
   getFilesRecursively,
   getUrlPathFragmentsForFileSystemPath,
 } from "@/src/server-utils";
-import { endlessGeneratorOf, tilde } from "@/src/utils";
+import { tilde } from "@/src/utils";
 
 type Params = {
   path: string[];
@@ -33,7 +33,7 @@ const Page = async ({ params }: Props) => {
   }
 
   const article = readArticle(articlePath);
-  const { banners, articles, authors } = await getCachedData();
+  const { articles, authors } = await getCachedData();
 
   const author = authors.find((a) => a.name === article.author)!;
   const relatedArticles = articles
@@ -42,8 +42,6 @@ const Page = async ({ params }: Props) => {
     .sort(compareByDate)
     .slice(0, 10);
 
-  const bannerGenerator = endlessGeneratorOf(banners);
-  const getNextBanner = () => bannerGenerator.next().value;
   return (
     <>
       <main>
@@ -54,9 +52,9 @@ const Page = async ({ params }: Props) => {
             <InfoBox article={article} author={author} />
           </article>
           <aside className="flex flex-col gap-7">
-            <BannerBox banner={getNextBanner()} />
+            <BannerSlot index={1} />
             <div className="max-md:hidden">
-              <BannerBox banner={getNextBanner()} />
+              <BannerSlot index={2} />
             </div>
           </aside>
         </div>
@@ -66,8 +64,8 @@ const Page = async ({ params }: Props) => {
           <SectionDivider>další {article.category}</SectionDivider>
           <PreviewNest
             articles={relatedArticles}
-            getBanner={getNextBanner}
             authors={authors}
+            bannerIndex={3}
           />
         </div>
       )}

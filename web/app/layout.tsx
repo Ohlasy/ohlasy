@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PT_Serif } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
+import { BannerProvider } from "@/components/Banners";
 import { NewsletterBox } from "@/components/NewsletterBox";
 import { SearchForm } from "@/components/SearchForm";
 import { RouteTo, siteUrl } from "@/src/routing";
@@ -50,11 +51,13 @@ export default function RootLayout({ children }: Props) {
         />
       </head>
       <body>
-        <div className={mainFont.className}>
-          <NavBar />
-          <div className="max-w-6xl m-auto px-5 md:px-7">{children}</div>
-          <Footer />
-        </div>
+        <BannerProvider>
+          <div className={mainFont.className}>
+            <NavBar />
+            <div className="max-w-6xl m-auto px-5 md:px-7">{children}</div>
+            <Footer />
+          </div>
+        </BannerProvider>
       </body>
     </html>
   );

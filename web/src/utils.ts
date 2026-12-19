@@ -23,14 +23,6 @@ export function shuffleInPlace<T>(array: T[]): T[] {
 /** Return a shuffled copy of the input array */
 export const shuffled = <T>(array: readonly T[]) => shuffleInPlace([...array]);
 
-export function* endlessGeneratorOf<T>(items: T[]): Generator<T, T, unknown> {
-  let index = 0;
-  while (true) {
-    yield items[index];
-    index = (index + 1) % items.length;
-  }
-}
-
 function renderPlainText(doc: Node): string {
   let output = "";
   for (const node of doc.walk()) {

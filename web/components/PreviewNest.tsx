@@ -1,25 +1,24 @@
-import type { Banner } from "@ohlasy/core/banners";
 import Image from "next/image";
 import Link from "next/link";
 import { type Metadata as Article, getArticleNotices } from "@/src/article";
 import type { Author } from "@/src/data/authors";
 import { RouteTo } from "@/src/routing";
 import { tilde as t } from "@/src/utils";
-import { BannerBox } from "./BannerBox";
+import { BannerSlot } from "./Banners";
 import { SmallArticlePreview } from "./SmallArticlePreview";
 import { TextPill } from "./TextPill";
 
 export type PreviewNestProps = {
-  getBanner: () => Banner;
   articles: Article[];
   aboveFold?: boolean;
   authors: Author[];
+  bannerIndex: number;
 };
 
 export const PreviewNest = ({
   articles,
-  getBanner,
   authors,
+  bannerIndex,
   aboveFold = false,
 }: PreviewNestProps) => {
   const getAuthor = (article: Article) =>
@@ -34,7 +33,7 @@ export const PreviewNest = ({
       <div className="grid md:grid-cols-3 gap-7">
         <SmallArticlePreview article={articles[1]} />
         <SmallArticlePreview article={articles[2]} />
-        <BannerBox banner={getBanner()} />
+        <BannerSlot index={bannerIndex} />
       </div>
     </div>
   );
