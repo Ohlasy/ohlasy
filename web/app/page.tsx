@@ -60,12 +60,12 @@ const Page = async () => {
       <TopArticleBox topArticles={topArticles} />
 
       <SectionDivider>seriály</SectionDivider>
-      <PreviewNest articles={serials} authors={authors} bannerIndex={3} />
+      <PreviewNest articles={serials} authors={authors} bannerIndex={4} />
 
       <SectionDivider>
         vybíráme z <a href={RouteTo.archive}>archivu</a>
       </SectionDivider>
-      <PreviewNest articles={archive} authors={authors} bannerIndex={4} />
+      <PreviewNest articles={archive} authors={authors} bannerIndex={5} />
     </div>
   );
 };
@@ -104,7 +104,7 @@ const TopArticleBox = ({ topArticles }: TopArticleBoxProps) => (
         ))}
     </ol>
     <div className="max-lg:hidden">
-      <BannerSlot index={5} />
+      <BannerSlot index={3} />
     </div>
   </div>
 );
