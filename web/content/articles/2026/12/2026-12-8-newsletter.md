@@ -2,6 +2,7 @@
 title: "Ohlasy listopadu: Rozhovor s bývalou starostkou, zpravodajství, média veřejné služby a rozpočet"
 author: Tomáš Trumpeš
 cover-photo: https://i.ohlasy.info/i/3600384e.jpg
+category: newsletter
 ---
 
 *Vážené čtenářky a vážení čtenáři Ohlasů, máte před sebou další shrnutí boskovického dění v pravidelném e-mailu. Ohlédnutí za listopadem ještě odráží boskovickou povolební situaci, probleskuje také jedno celostátní téma a máme zde také první konkrétní výstup nového vedení města – návrh rozpočtu na příští rok.*
