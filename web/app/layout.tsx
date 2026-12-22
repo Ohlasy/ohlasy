@@ -149,7 +149,6 @@ const Footer = () => (
       <div className="max-md:order-1">
         <div className="flex flex-col gap-7">
           <SearchForm />
-          <NewsletterBox />
         </div>
       </div>
     </div>
