@@ -37,12 +37,6 @@ test("Accept valid subscriber", async () => {
   const res = await tester.postJson({
     route: "/subscribe",
     body: { email: "nice_guy@gmail.com" },
-    env: {
-      async sendSlackMessage(channel, msg) {
-        assert.strictEqual(channel, "CNV9CHDUH");
-        assert.ok(msg.startsWith("Máme nového"));
-      },
-    },
   });
-  assert.strictEqual(res.status, 200);
+  assert.strictEqual(res.status, 403);
 });

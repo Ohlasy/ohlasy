@@ -26,16 +26,6 @@ export const routes = new Hono<Env>().post(
       return c.text("Bots not welcome here", 400);
     }
 
-    try {
-      await c.env.sendSlackMessage(
-        "CNV9CHDUH",
-        `Máme nového zájemce nebo zájemkyni o odběr newsletteru 🎉 Adresa je ${email}, zadejte ji někdo prosím <https://newsletter.ohlasy.info/publish/subscribers|do Substacku> a označte tohle vlákno za vyřešené. Díky! 👋`,
-      );
-      console.log("Successfully posted to Slack about new subscriber.");
-      return c.text("Vitaj!", 200);
-    } catch (e) {
-      console.error("Failed to post to Slack about new subscriber: ", e);
-      return c.text("Slack error, sorry!", 500);
-    }
+    return c.text("Not accepting subscriptions at the moment, piss off.", 403);
   },
 );
