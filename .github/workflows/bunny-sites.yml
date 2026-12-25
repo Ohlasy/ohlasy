@@ -29,11 +29,11 @@ jobs:
           node-version: 22
           cache: "npm"
           cache-dependency-path: package-lock.json
-      - run: npm ci
-      - run: npm run build
+      - run: npm ci -w web
+      - run: npm run build -w web
       - uses: BunnyWay/actions/deploy-site@deploy-site_0.1.2
         with:
           site: "ohlasy-web"
-          directory: "out"
+          directory: "web/out"
           api_key: ${{ secrets.BUNNYNET_API_KEY }}
           cli_version: "0.25.1"
