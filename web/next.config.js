@@ -9,6 +9,7 @@ const nextConfig = {
     },
   },
   trailingSlash: true,
+  output: process.env.STATIC_EXPORT === "1" ? "export" : undefined,
   images: {
     loader: "custom",
     loaderFile: "./src/imgproxy.ts",
