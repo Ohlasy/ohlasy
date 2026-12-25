@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import {
+  allValidPodcastIds,
   convertEpisodeToFeedItem,
   getAllPodcastEpisodesSync,
   getPodcastMetadataSync,
@@ -49,4 +50,8 @@ export async function GET(_: NextRequest, { params }: Props) {
       "Content-Type": "application/rss+xml",
     },
   });
+}
+
+export async function generateStaticParams(): Promise<Params[]> {
+  return allValidPodcastIds.map((slug) => ({ slug }));
 }

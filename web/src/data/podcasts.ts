@@ -11,7 +11,7 @@ import {
 import { decodeObject, decodeUrl } from "@/src/decoding";
 import type { iTunesShowEpisode } from "@/src/feeds";
 
-const allValidPodcastIds = ["ohlasy", "hrebenovka"];
+export const allValidPodcastIds = ["ohlasy", "hrebenovka"];
 
 export type PodcastEpisode = decodeType<typeof decodePodcastEpisode>;
 const decodePodcastEpisode = record({
