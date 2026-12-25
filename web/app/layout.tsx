@@ -3,7 +3,6 @@ import { PT_Serif } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { BannerProvider } from "@/components/Banners";
-import { NewsletterBox } from "@/components/NewsletterBox";
 import { SearchForm } from "@/components/SearchForm";
 import { RouteTo, siteUrl } from "@/src/routing";
 import "./global.css";
