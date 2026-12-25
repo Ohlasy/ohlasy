@@ -1,7 +1,8 @@
 name: Deploy site
+
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths:
       - "web/**"
       - ".github/workflows/bunny-sites.yml"
