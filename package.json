@@ -8,11 +8,11 @@
     "infra"
   ],
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
-    "@types/node": "^26.6.6",
-    "image-size": "^2.1.0",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
+    "image-size": "^2.4.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   },
   "scripts": {
     "build": "npm run build -w web",
