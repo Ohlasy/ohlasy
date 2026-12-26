@@ -7,6 +7,10 @@ resource "bunnynet_storage_zone" "web" {
   rewrite_404_to_200   = false
   type                 = "Standard"
   zone_tier            = "Standard"
+
+  lifecycle {
+    ignore_changes = [custom_404_file_path]
+  }
 }
 
 // The CDN for the storage above
