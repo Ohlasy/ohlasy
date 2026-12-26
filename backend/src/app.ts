@@ -17,6 +17,7 @@ app.use(
     origin: [
       "https://ohlasy.info",
       "https://www.ohlasy.info",
+      "https://static.ohlasy.info",
       "http://localhost:3000",
     ],
     allowMethods: ["POST", "GET", "OPTIONS"],
