@@ -14,27 +14,26 @@ const nextConfig = {
     loader: "custom",
     loaderFile: "./src/imgproxy.ts",
   },
-  async rewrites() {
+  async redirects() {
     return [
       {
         /** Legacy feed URL for the Ohlasy podcast */
         source: "/podcast.xml",
-        destination: "/podcasty/ohlasy/feed",
+        destination: "/podcasty/ohlasy/feed/",
+        permanent: true,
       },
       {
         /** Legacy feed URL for the Ohlasy podcast */
         source: "/podcast/feed.xml",
-        destination: "/podcasty/ohlasy/feed",
+        destination: "/podcasty/ohlasy/feed/",
+        permanent: true,
       },
       {
         /** Legacy feed URL for the Hřebenovka podcast */
         source: "/podcast/hrebenovka.xml",
-        destination: "/podcasty/hrebenovka/feed",
+        destination: "/podcasty/hrebenovka/feed/",
+        permanent: true,
       },
-    ];
-  },
-  async redirects() {
-    return [
       {
         /** Legacy podcasting homepage */
         source: "/podcast.html",
