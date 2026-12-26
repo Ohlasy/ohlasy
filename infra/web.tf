@@ -171,3 +171,36 @@ resource "bunnynet_pullzone_edgerule" "article_archive_year" {
     }
   ]
 }
+
+// Static exports preserve the feed body, but not the Next.js response headers.
+resource "bunnynet_pullzone_edgerule" "rss_content_type" {
+  enabled     = true
+  pullzone    = bunnynet_pullzone.web.id
+  description = "Serve RSS and podcast feeds as application/rss+xml"
+  priority    = 12
+
+  actions = [
+    {
+      type       = "SetResponseHeader"
+      parameter1 = "Content-Type"
+      parameter2 = "application/rss+xml"
+      parameter3 = null
+    }
+  ]
+
+  match_type = "MatchAny"
+  triggers = [
+    {
+      type       = "Url"
+      match_type = "MatchAny"
+      patterns = [
+        "pattern:^https?://[^/]+/feed%.xml$",
+        "pattern:^https?://[^/]+/podcasty/ohlasy/feed$",
+        "pattern:^https?://[^/]+/podcasty/hrebenovka/feed$",
+      ]
+      parameter1 = null
+      parameter2 = null
+    }
+  ]
+}
+
