@@ -26,3 +26,33 @@ resource "bunnynet_pullzone" "web" {
 
   routing {}
 }
+
+resource "bunnynet_pullzone_edgerule" "fundraising_shortcuts" {
+  enabled     = true
+  pullzone    = bunnynet_pullzone.web.id
+  description = "Redirect /darujte and /darujme to Darujme.cz"
+  priority    = 7
+
+  actions = [
+    {
+      type       = "Redirect"
+      parameter1 = "https://www.darujme.cz/darovat/1213575"
+      parameter2 = "307"
+      parameter3 = null
+    }
+  ]
+
+  match_type = "MatchAny"
+  triggers = [
+    {
+      type       = "Url"
+      match_type = "MatchAny"
+      patterns = [
+        "pattern:^https?://[^/]+/darujte/?$",
+        "pattern:^https?://[^/]+/darujme/?$",
+      ]
+      parameter1 = null
+      parameter2 = null
+    }
+  ]
+}
