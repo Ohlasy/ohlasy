@@ -140,3 +140,30 @@ resource "bunnynet_pullzone_edgerule" "newsletter_shortcut" {
     }
   ]
 }
+
+resource "bunnynet_pullzone_edgerule" "article_archive_year" {
+  enabled     = true
+  pullzone    = bunnynet_pullzone.web.id
+  description = "Redirect /clanky/<year> to the archive year filter"
+  priority    = 11
+
+  actions = [
+    {
+      type       = "Redirect"
+      parameter1 = "https://%%{RequestHeaders.Host}/clanky/?rok=%%{Path.1}"
+      parameter2 = "307"
+      parameter3 = null
+    }
+  ]
+
+  match_type = "MatchAny"
+  triggers = [
+    {
+      type       = "Url"
+      match_type = "MatchAny"
+      patterns   = ["pattern:^https?://[^/]+/clanky/%d%d%d%d/?$"]
+      parameter1 = null
+      parameter2 = null
+    }
+  ]
+}
