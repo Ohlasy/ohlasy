@@ -86,3 +86,57 @@ resource "bunnynet_pullzone_edgerule" "legacy_podcast_homepage" {
     }
   ]
 }
+
+resource "bunnynet_pullzone_edgerule" "elections_shortcut" {
+  enabled     = true
+  pullzone    = bunnynet_pullzone.web.id
+  description = "Redirect /volby to /volby/2026/"
+  priority    = 9
+
+  actions = [
+    {
+      type       = "Redirect"
+      parameter1 = "https://%%{RequestHeaders.Host}/volby/2026/"
+      parameter2 = "307"
+      parameter3 = null
+    }
+  ]
+
+  match_type = "MatchAny"
+  triggers = [
+    {
+      type       = "Url"
+      match_type = "MatchAny"
+      patterns   = ["pattern:^https?://[^/]+/volby/?$"]
+      parameter1 = null
+      parameter2 = null
+    }
+  ]
+}
+
+resource "bunnynet_pullzone_edgerule" "newsletter_shortcut" {
+  enabled     = true
+  pullzone    = bunnynet_pullzone.web.id
+  description = "Redirect /newsletter to newsletter.ohlasy.info"
+  priority    = 10
+
+  actions = [
+    {
+      type       = "Redirect"
+      parameter1 = "https://newsletter.ohlasy.info"
+      parameter2 = "307"
+      parameter3 = null
+    }
+  ]
+
+  match_type = "MatchAny"
+  triggers = [
+    {
+      type       = "Url"
+      match_type = "MatchAny"
+      patterns   = ["pattern:^https?://[^/]+/newsletter/?$"]
+      parameter1 = null
+      parameter2 = null
+    }
+  ]
+}
