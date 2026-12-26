@@ -41,7 +41,7 @@ resource "bunnynet_pullzone_edgerule" "fundraising_shortcuts" {
     {
       type       = "Redirect"
       parameter1 = "https://www.darujme.cz/darovat/1213575"
-      parameter2 = "307"
+      parameter2 = "302"
       parameter3 = null
     }
   ]
@@ -101,7 +101,7 @@ resource "bunnynet_pullzone_edgerule" "elections_shortcut" {
     {
       type       = "Redirect"
       parameter1 = "https://%%{RequestHeaders.Host}/volby/2026/"
-      parameter2 = "307"
+      parameter2 = "302"
       parameter3 = null
     }
   ]
@@ -128,7 +128,7 @@ resource "bunnynet_pullzone_edgerule" "newsletter_shortcut" {
     {
       type       = "Redirect"
       parameter1 = "https://newsletter.ohlasy.info"
-      parameter2 = "307"
+      parameter2 = "302"
       parameter3 = null
     }
   ]
@@ -155,7 +155,7 @@ resource "bunnynet_pullzone_edgerule" "article_archive_year" {
     {
       type       = "Redirect"
       parameter1 = "https://%%{RequestHeaders.Host}/clanky/?rok=%%{Path.1}"
-      parameter2 = "307"
+      parameter2 = "302"
       parameter3 = null
     }
   ]
