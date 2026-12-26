@@ -56,3 +56,33 @@ resource "bunnynet_pullzone_edgerule" "fundraising_shortcuts" {
     }
   ]
 }
+
+resource "bunnynet_pullzone_edgerule" "legacy_podcast_homepage" {
+  enabled     = true
+  pullzone    = bunnynet_pullzone.web.id
+  description = "Redirect /podcast.html and /podcast to /podcasty/"
+  priority    = 8
+
+  actions = [
+    {
+      type       = "Redirect"
+      parameter1 = "https://%%{RequestHeaders.Host}/podcasty/"
+      parameter2 = "308"
+      parameter3 = null
+    }
+  ]
+
+  match_type = "MatchAny"
+  triggers = [
+    {
+      type       = "Url"
+      match_type = "MatchAny"
+      patterns = [
+        "pattern:^https?://[^/]+/podcast%.html$",
+        "pattern:^https?://[^/]+/podcast/?$",
+      ]
+      parameter1 = null
+      parameter2 = null
+    }
+  ]
+}
