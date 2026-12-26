@@ -8,7 +8,7 @@ import { absolute, RouteTo, siteUrl } from "@/src/routing";
 
 /** Serve last 10 articles as an RSS feed with full article text */
 export default async (
-  request: NextApiRequest,
+  _: NextApiRequest,
   response: NextApiResponse,
 ): Promise<void> => {
   const dataRoot = join(process.cwd(), "content/articles");
@@ -27,10 +27,7 @@ export default async (
       .map(feedItemFromArticle),
   };
 
-  response.setHeader(
-    "Content-Type",
-    request.query.plain ? "text/plain" : "application/rss+xml",
-  );
+  response.setHeader("Content-Type", "application/rss+xml");
   response.setHeader(
     "Cache-Control",
     "max-age=0, s-maxage=60, stale-while-revalidate=86400",
