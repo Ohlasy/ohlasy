@@ -60,12 +60,6 @@ const nextConfig = {
         permanent: false,
       },
       {
-        /** Fundraising shortcut */
-        source: "/extra/",
-        destination: "https://www.darujme.cz/ohlasy-extra",
-        permanent: false,
-      },
-      {
         source: "/volby",
         destination: "/volby/2026",
         permanent: false,
