@@ -1,16 +1,12 @@
 import { join } from "node:path";
-import type { NextApiRequest, NextApiResponse } from "next";
-import * as ReactDOMServer from "react-dom/server";
-import { ArticleContent } from "@/components/ArticleContent";
 import { type Article, compareByDate, getAllArticles } from "@/src/article";
 import { type RSSFeed, type RSSFeedItem, renderFeed } from "@/src/feeds";
 import { absolute, RouteTo, siteUrl } from "@/src/routing";
 
-/** Serve last 10 articles as an RSS feed with full article text */
-export default async (
-  _: NextApiRequest,
-  response: NextApiResponse,
-): Promise<void> => {
+export const dynamic = "force-static";
+
+/** Serve the latest 10 article excerpts as an RSS feed. */
+export function GET(): Response {
   const dataRoot = join(process.cwd(), "content/articles");
   const feed: RSSFeed = {
     title: "Ohlasy",
@@ -27,22 +23,23 @@ export default async (
       .map(feedItemFromArticle),
   };
 
-  response.setHeader("Content-Type", "application/rss+xml");
-  response.setHeader(
-    "Cache-Control",
-    "max-age=0, s-maxage=60, stale-while-revalidate=86400",
-  );
-  response.status(200).send(renderFeed(feed));
-};
+  return new Response(renderFeed(feed), {
+    headers: {
+      "Content-Type": "application/rss+xml",
+      "Cache-Control": "max-age=0, s-maxage=60, stale-while-revalidate=86400",
+    },
+  });
+}
 
-/** Convert article into an RSS feed item with full article text */
 function feedItemFromArticle(article: Article): RSSFeedItem {
   const permalink = absolute(RouteTo.article(article));
-  const renderContent = (body: string) =>
-    ReactDOMServer.renderToStaticMarkup(ArticleContent({ src: body }));
+  const description = article.perex
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
   return {
     title: article.title,
-    description: renderContent(article.body),
+    description,
     pubDate: new Date(article.date),
     author: article.author,
     link: permalink,

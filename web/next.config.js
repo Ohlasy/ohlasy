@@ -17,11 +17,6 @@ const nextConfig = {
   async rewrites() {
     return [
       {
-        /** RSS feed serviced by an endpoint in the `pages` router */
-        source: "/feed.xml",
-        destination: "/api/feeds/articles",
-      },
-      {
         /** Legacy feed URL for the Ohlasy podcast */
         source: "/podcast.xml",
         destination: "/podcasty/ohlasy/feed",
