@@ -172,6 +172,63 @@ resource "bunnynet_pullzone_edgerule" "article_archive_year" {
   ]
 }
 
+resource "bunnynet_pullzone_edgerule" "legacy_ohlasy_podcast_feed" {
+  enabled     = true
+  pullzone    = bunnynet_pullzone.web.id
+  description = "Redirect /podcast.xml and /podcast/feed.xml to /podcasty/ohlasy/feed/"
+  priority    = 13
+
+  actions = [
+    {
+      type       = "Redirect"
+      parameter1 = "https://%%{RequestHeaders.Host}/podcasty/ohlasy/feed/"
+      parameter2 = "301"
+      parameter3 = null
+    }
+  ]
+
+  match_type = "MatchAny"
+  triggers = [
+    {
+      type       = "Url"
+      match_type = "MatchAny"
+      patterns = [
+        "pattern:^https?://[^/]+/podcast%.xml$",
+        "pattern:^https?://[^/]+/podcast/feed%.xml$",
+      ]
+      parameter1 = null
+      parameter2 = null
+    }
+  ]
+}
+
+resource "bunnynet_pullzone_edgerule" "legacy_hrebenovka_podcast_feed" {
+  enabled     = true
+  pullzone    = bunnynet_pullzone.web.id
+  description = "Redirect /podcast/hrebenovka.xml to /podcasty/hrebenovka/feed/"
+  priority    = 14
+
+  actions = [
+    {
+      type       = "Redirect"
+      parameter1 = "https://%%{RequestHeaders.Host}/podcasty/hrebenovka/feed/"
+      parameter2 = "301"
+      parameter3 = null
+    }
+  ]
+
+  match_type = "MatchAny"
+  triggers = [
+    {
+      type       = "Url"
+      match_type = "MatchAny"
+      patterns   = ["pattern:^https?://[^/]+/podcast/hrebenovka%.xml$"]
+      parameter1 = null
+      parameter2 = null
+    }
+  ]
+}
+
 // Static exports preserve the feed body, but not the Next.js response headers.
 resource "bunnynet_pullzone_edgerule" "rss_content_type" {
   enabled     = true
