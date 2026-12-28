@@ -1,4 +1,4 @@
-import assert from "node:assert";
+import assert from "node:assert/strict";
 import test from "node:test";
 import { authTokensMatch } from "./utils.ts";
 
@@ -12,6 +12,6 @@ test("Auth token comparison", () => {
     ["foo", "foo", true],
   ];
   patterns.forEach(([a, b, result]) => {
-    assert.strictEqual(authTokensMatch(a, b), result);
+    assert.equal(authTokensMatch(a, b), result);
   });
 });

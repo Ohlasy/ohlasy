@@ -1,10 +1,10 @@
-import assert from "node:assert";
+import assert from "node:assert/strict";
 import test from "node:test";
 import { decodeTransaction, transactionFields } from "./transactions.ts";
 
 test("Decode transaction", () => {
   const fields = transactionFields.parse(sampleTx);
-  assert.deepStrictEqual(fields, {
+  assert.deepEqual(fields, {
     "Název kategorie": ["prodej knih"],
     "Název projektu": ["Příběhy z Ghetta"],
     Název: "eshop #191",
@@ -13,7 +13,7 @@ test("Decode transaction", () => {
     Částka: 350,
   });
   const decoded = decodeTransaction(fields);
-  assert.deepStrictEqual(decoded, {
+  assert.deepEqual(decoded, {
     amount: 350,
     category: "prodej knih",
     entryDate: "2025-02-15T07:52:50.000Z",

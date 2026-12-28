@@ -1,4 +1,4 @@
-import assert from "node:assert";
+import assert from "node:assert/strict";
 import test, { suite } from "node:test";
 import type { SavedInvoice } from "@ohlasy/core/fakturoid";
 import { HonoTester } from "../testing.ts";
@@ -14,7 +14,7 @@ suite("Transaction list", () => {
         getAPIAccessToken: async () => "secret",
       },
     });
-    assert.strictEqual(res.status, 401);
+    assert.equal(res.status, 401);
   });
 
   test("Allow access with Bearer token", async () => {
@@ -28,7 +28,7 @@ suite("Transaction list", () => {
         fetchAllTransactions: async () => [],
       },
     });
-    assert.strictEqual(res.status, 200);
+    assert.equal(res.status, 200);
   });
 });
 
@@ -41,7 +41,7 @@ suite("Paid invoice webhook", () => {
         getFakturoidWebhookSecret: async () => "secret",
       },
     });
-    assert.strictEqual(res.status, 401);
+    assert.equal(res.status, 401);
   });
 
   test("Allow access with Bearer token", async () => {
@@ -76,15 +76,12 @@ suite("Paid invoice webhook", () => {
       env: {
         getFakturoidWebhookSecret: async () => "secret",
         sendSlackMessage: async (channel, msg) => {
-          assert.strictEqual(channel, "C08S7L477TP");
-          assert.strictEqual(
-            msg,
-            "💰 Faktura <https://foo|123> úspěšně zaplacena!",
-          );
+          assert.equal(channel, "C08S7L477TP");
+          assert.equal(msg, "💰 Faktura <https://foo|123> úspěšně zaplacena!");
         },
       },
     });
-    assert.strictEqual(res.status, 200);
+    assert.equal(res.status, 200);
   });
 });
 

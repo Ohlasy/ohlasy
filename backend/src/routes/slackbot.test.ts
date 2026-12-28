@@ -1,4 +1,4 @@
-import assert from "node:assert";
+import assert from "node:assert/strict";
 import test from "node:test";
 import { z } from "zod";
 import { HonoTester } from "../testing.ts";
@@ -18,7 +18,7 @@ test("URL verification handshake", () => {
   };
 
   const result = slackHandshake.parse(payload);
-  assert.deepStrictEqual(result, payload);
+  assert.deepEqual(result, payload);
 });
 
 test("Event callback", () => {
@@ -35,12 +35,12 @@ test("Event callback", () => {
 
   const result = slackEvent(z.object({})).parse(payload);
 
-  assert.strictEqual(result.type, "event_callback");
-  assert.strictEqual(result.token, "ZZZZZZWSxiZZZ2yIvs3peJ");
-  assert.strictEqual(result.team_id, "T123ABC456");
-  assert.strictEqual(result.api_app_id, "A123ABC456");
-  assert.strictEqual(result.event_id, "Ev123ABC456");
-  assert.strictEqual(result.event_time, 1515449522000016);
+  assert.equal(result.type, "event_callback");
+  assert.equal(result.token, "ZZZZZZWSxiZZZ2yIvs3peJ");
+  assert.equal(result.team_id, "T123ABC456");
+  assert.equal(result.api_app_id, "A123ABC456");
+  assert.equal(result.event_id, "Ev123ABC456");
+  assert.equal(result.event_time, 1515449522000016);
 });
 
 const tester = new HonoTester(routes);
@@ -50,7 +50,7 @@ test("Reject malformed handshake", async () => {
     route: "/events",
     body: { type: "url_verification" },
   });
-  assert.strictEqual(res.status, 400);
+  assert.equal(res.status, 400);
 });
 
 test("Reject handshake unless verification token matches", async () => {
@@ -63,12 +63,12 @@ test("Reject handshake unless verification token matches", async () => {
     },
     env: {
       async validateSlackToken(token) {
-        assert.strictEqual(token, "foo");
+        assert.equal(token, "foo");
         return false;
       },
     },
   });
-  assert.strictEqual(res.status, 401);
+  assert.equal(res.status, 401);
 });
 
 test("Accept correct handshake", async () => {
@@ -83,8 +83,8 @@ test("Accept correct handshake", async () => {
       validateSlackToken: async () => true,
     },
   });
-  assert.strictEqual(res.status, 200);
-  assert.strictEqual(await res.text(), "bar");
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), "bar");
 });
 
 test("Acknowledge an image DM", async () => {
@@ -121,11 +121,11 @@ test("Acknowledge an image DM", async () => {
     env: {
       validateSlackToken: async () => true,
       async downloadSlackAttachment(privateUrl) {
-        assert.strictEqual(privateUrl, mockFileUrl);
+        assert.equal(privateUrl, mockFileUrl);
         return sampleImageData;
       },
       async uploadFileToS3(props) {
-        assert.deepStrictEqual(props, {
+        assert.deepEqual(props, {
           bucket: "ohlasy-images",
           body: sampleImageData,
           key: `i/52f01e4a.png`,
@@ -134,13 +134,13 @@ test("Acknowledge an image DM", async () => {
         });
       },
       async sendSlackMessage(channel, msg) {
-        assert.strictEqual(channel, "D123");
-        assert.strictEqual(msg, validReplies.shift());
+        assert.equal(channel, "D123");
+        assert.equal(msg, validReplies.shift());
       },
     },
   });
 
-  assert.strictEqual(res.status, 200);
+  assert.equal(res.status, 200);
 });
 
 test("Correctly report failing upload", async () => {
@@ -173,18 +173,18 @@ test("Correctly report failing upload", async () => {
     env: {
       validateSlackToken: async () => true,
       async downloadSlackAttachment(privateUrl) {
-        assert.strictEqual(privateUrl, mockFileUrl);
+        assert.equal(privateUrl, mockFileUrl);
         return sampleImageData;
       },
       async uploadFileToS3() {
         throw new Error("Sample error");
       },
       async sendSlackMessage(channel, msg) {
-        assert.strictEqual(channel, "D123");
-        assert.strictEqual(msg, "Obrázek se nepodařilo nahrát :(");
+        assert.equal(channel, "D123");
+        assert.equal(msg, "Obrázek se nepodařilo nahrát :(");
       },
     },
   });
 
-  assert.strictEqual(res.status, 200);
+  assert.equal(res.status, 200);
 });

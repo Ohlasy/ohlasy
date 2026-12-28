@@ -1,4 +1,4 @@
-import assert from "node:assert";
+import assert from "node:assert/strict";
 import test from "node:test";
 import { HonoTester } from "../testing.ts";
 import { looksLikeBotEmail, routes } from "./newsletter.ts";
@@ -20,7 +20,7 @@ test("Reject non-email payload", async () => {
     route: "/subscribe",
     body: { email: "foo" },
   });
-  assert.strictEqual(res.status, 400);
+  assert.equal(res.status, 400);
 });
 
 test("Reject bot-like newsletter subscription", async () => {
@@ -30,7 +30,7 @@ test("Reject bot-like newsletter subscription", async () => {
       email: "iwan.u.jac.iy.a.8.2.8@gmail.com",
     },
   });
-  assert.strictEqual(res.status, 400);
+  assert.equal(res.status, 400);
 });
 
 test("Accept valid subscriber", async () => {
@@ -38,5 +38,5 @@ test("Accept valid subscriber", async () => {
     route: "/subscribe",
     body: { email: "nice_guy@gmail.com" },
   });
-  assert.strictEqual(res.status, 403);
+  assert.equal(res.status, 403);
 });

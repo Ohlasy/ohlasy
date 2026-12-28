@@ -1,4 +1,4 @@
-import assert from "node:assert";
+import assert from "node:assert/strict";
 import test from "node:test";
 import type { Book } from "@ohlasy/core/books";
 import type { IncomingOrder } from "@ohlasy/core/store";
@@ -13,7 +13,7 @@ test("Reject malformed order", async () => {
     route: "/orders",
     body: {},
   });
-  assert.strictEqual(res.status, 400);
+  assert.equal(res.status, 400);
 });
 
 test("Reject order of a non-existing book", async () => {
@@ -25,7 +25,7 @@ test("Reject order of a non-existing book", async () => {
       sendSlackMessage: noop,
     },
   });
-  assert.strictEqual(res.status, 404);
+  assert.equal(res.status, 404);
 });
 
 test("Reject order if delivery is post and address is missing", async () => {
@@ -33,7 +33,7 @@ test("Reject order if delivery is post and address is missing", async () => {
     route: "/orders",
     body: { ...sampleValidOrder, deliveryAddress: undefined },
   });
-  assert.strictEqual(res.status, 400);
+  assert.equal(res.status, 400);
 });
 
 test("Reject order of a sold-out book", async () => {
@@ -45,7 +45,7 @@ test("Reject order of a sold-out book", async () => {
       sendSlackMessage: noop,
     },
   });
-  assert.strictEqual(res.status, 400);
+  assert.equal(res.status, 400);
 });
 
 test("Reject order with invalid item count", async () => {
@@ -57,7 +57,7 @@ test("Reject order with invalid item count", async () => {
       sendSlackMessage: noop,
     },
   });
-  assert.strictEqual(res.status, 400);
+  assert.equal(res.status, 400);
 });
 
 test("Reject order with invalid e-mail", async () => {
@@ -69,7 +69,7 @@ test("Reject order with invalid e-mail", async () => {
       sendSlackMessage: noop,
     },
   });
-  assert.strictEqual(res.status, 400);
+  assert.equal(res.status, 400);
 });
 
 test("Accept valid order", async () => {
@@ -79,7 +79,7 @@ test("Accept valid order", async () => {
     env: {
       fetchBookById: async () => sampleBook,
       async createInvoicingSubject(subject) {
-        assert.deepStrictEqual(subject, {
+        assert.deepEqual(subject, {
           name: sampleValidOrder.deliveryName,
           email: sampleValidOrder.deliveryEmail,
           phone: sampleValidOrder.deliveryPhone,
@@ -88,7 +88,7 @@ test("Accept valid order", async () => {
       },
       async createInvoice(invoice) {
         // Invoice lines are already tested elsewhere, so keep it simple
-        assert.strictEqual(invoice.subject_id, 12);
+        assert.equal(invoice.subject_id, 12);
         return {
           ...invoice,
           id: 123,
@@ -101,8 +101,8 @@ test("Accept valid order", async () => {
       },
     },
   });
-  assert.strictEqual(res.status, 201);
-  assert.deepStrictEqual(await res.json(), {
+  assert.equal(res.status, 201);
+  assert.deepEqual(await res.json(), {
     createdOrderId: 456,
     publicInvoiceUrl: "invoice_url",
   });
@@ -110,7 +110,7 @@ test("Accept valid order", async () => {
 
 test("Build invoice from order", () => {
   const invoice = buildInvoiceLines(sampleBook, sampleValidOrder);
-  assert.deepStrictEqual(invoice, [
+  assert.deepEqual(invoice, [
     {
       name: "Kniha Příběhy z ghetta",
       quantity: "2",
@@ -131,7 +131,7 @@ test("Skip postage on non-delivery orders", () => {
     ...sampleValidOrder,
     deliveryType: "osobně",
   });
-  assert.deepStrictEqual(invoice, [
+  assert.deepEqual(invoice, [
     {
       name: "Kniha Příběhy z ghetta",
       quantity: "2",

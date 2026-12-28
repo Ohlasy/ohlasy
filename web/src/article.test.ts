@@ -1,4 +1,4 @@
-import assert from "node:assert";
+import assert from "node:assert/strict";
 import test from "node:test";
 import Markdoc from "@markdoc/markdoc";
 import { parsePath, readArticle } from "./article";

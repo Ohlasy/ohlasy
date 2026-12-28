@@ -21,8 +21,8 @@ for (const [source, destination, status] of redirects) {
     const url = new URL(source, baseUrl);
     const response = await fetch(url, { redirect: "manual" });
     const location = response.headers.get("location");
-    assert.strictEqual(response.status, status);
-    assert.strictEqual(
+    assert.equal(response.status, status);
+    assert.equal(
       location ? new URL(location, url).href : null,
       new URL(destination, baseUrl).href,
     );
