@@ -31,6 +31,10 @@ resource "bunnynet_pullzone" "web" {
   routing {}
 }
 
+//
+// Redirects
+//
+
 resource "bunnynet_pullzone_edgerule" "fundraising_shortcuts" {
   enabled     = true
   pullzone    = bunnynet_pullzone.web.id
@@ -64,13 +68,13 @@ resource "bunnynet_pullzone_edgerule" "fundraising_shortcuts" {
 resource "bunnynet_pullzone_edgerule" "legacy_podcast_homepage" {
   enabled     = true
   pullzone    = bunnynet_pullzone.web.id
-  description = "Redirect /podcast.html and /podcast to /podcasty/"
+  description = "Redirect /podcast.html and /podcast to /podcasty"
   priority    = 8
 
   actions = [
     {
       type       = "Redirect"
-      parameter1 = "https://%%{RequestHeaders.Host}/podcasty/"
+      parameter1 = "https://%%{RequestHeaders.Host}/podcasty"
       parameter2 = "308"
       parameter3 = null
     }
@@ -94,13 +98,13 @@ resource "bunnynet_pullzone_edgerule" "legacy_podcast_homepage" {
 resource "bunnynet_pullzone_edgerule" "elections_shortcut" {
   enabled     = true
   pullzone    = bunnynet_pullzone.web.id
-  description = "Redirect /volby to /volby/2026/"
+  description = "Redirect /volby to /volby/2026"
   priority    = 9
 
   actions = [
     {
       type       = "Redirect"
-      parameter1 = "https://%%{RequestHeaders.Host}/volby/2026/"
+      parameter1 = "https://%%{RequestHeaders.Host}/volby/2026"
       parameter2 = "302"
       parameter3 = null
     }
@@ -154,7 +158,7 @@ resource "bunnynet_pullzone_edgerule" "article_archive_year" {
   actions = [
     {
       type       = "Redirect"
-      parameter1 = "https://%%{RequestHeaders.Host}/clanky/?rok=%%{Path.1}"
+      parameter1 = "https://%%{RequestHeaders.Host}/clanky?rok=%%{Path.1}"
       parameter2 = "302"
       parameter3 = null
     }
@@ -175,13 +179,13 @@ resource "bunnynet_pullzone_edgerule" "article_archive_year" {
 resource "bunnynet_pullzone_edgerule" "legacy_ohlasy_podcast_feed" {
   enabled     = true
   pullzone    = bunnynet_pullzone.web.id
-  description = "Redirect /podcast.xml and /podcast/feed.xml to /podcasty/ohlasy/feed/"
+  description = "Redirect /podcast.xml and /podcast/feed.xml to /podcasty/ohlasy/feed"
   priority    = 13
 
   actions = [
     {
       type       = "Redirect"
-      parameter1 = "https://%%{RequestHeaders.Host}/podcasty/ohlasy/feed/"
+      parameter1 = "https://%%{RequestHeaders.Host}/podcasty/ohlasy/feed"
       parameter2 = "301"
       parameter3 = null
     }
@@ -205,13 +209,13 @@ resource "bunnynet_pullzone_edgerule" "legacy_ohlasy_podcast_feed" {
 resource "bunnynet_pullzone_edgerule" "legacy_hrebenovka_podcast_feed" {
   enabled     = true
   pullzone    = bunnynet_pullzone.web.id
-  description = "Redirect /podcast/hrebenovka.xml to /podcasty/hrebenovka/feed/"
+  description = "Redirect /podcast/hrebenovka.xml to /podcasty/hrebenovka/feed"
   priority    = 14
 
   actions = [
     {
       type       = "Redirect"
-      parameter1 = "https://%%{RequestHeaders.Host}/podcasty/hrebenovka/feed/"
+      parameter1 = "https://%%{RequestHeaders.Host}/podcasty/hrebenovka/feed"
       parameter2 = "301"
       parameter3 = null
     }
@@ -229,7 +233,10 @@ resource "bunnynet_pullzone_edgerule" "legacy_hrebenovka_podcast_feed" {
   ]
 }
 
-// Static exports preserve the feed body, but not the Next.js response headers.
+//
+// Custom Content Types
+//
+
 resource "bunnynet_pullzone_edgerule" "rss_content_type" {
   enabled     = true
   pullzone    = bunnynet_pullzone.web.id
@@ -260,4 +267,3 @@ resource "bunnynet_pullzone_edgerule" "rss_content_type" {
     }
   ]
 }
-
