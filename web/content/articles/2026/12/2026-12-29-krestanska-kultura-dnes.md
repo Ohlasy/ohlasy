@@ -5,7 +5,7 @@ category: zpravodajství
 cover-photo: https://i.ohlasy.info/i/e6e968d4.jpg
 ---
 
-*V prostorách bývalé kontribuční sýpky, ve které dnes sídlí Knihařství a písařství Oujeských, pořádala letos boskovická pobočka České křesťanské akademie druhý ročník debat z cyklu Křesťanská kultura dnes. Boskovice v průběhu roku navštívili Roman Fajmon, Jan Hanák, Alexandr Flek a Jan Hošek. Záznamy ze setkání doporučujeme ke svátečnímu poslechu.*
+*V prostorách bývalé kontribuční sýpky, ve které dnes sídlí Knihařství a písařství Oujeských, pořádala letos boskovická pobočka České křesťanské akademie druhý ročník debat z cyklu Křesťanská kultura dnes. Boskovice v průběhu roku navštívili Roman Fajmon, Jan Hanák, Alexandr Flek a Pavel Hošek. Záznamy ze setkání doporučujeme ke svátečnímu poslechu.*
 
 ### Roman Fajmon
 
