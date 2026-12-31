@@ -1,3 +1,7 @@
+//
+// Source Images
+//
+
 # Caching CDN in front of our image bucket hosted on Hetzner
 resource "bunnynet_pullzone" "ohlasy-images" {
   name                  = "ohlasy-images"
@@ -25,6 +29,19 @@ resource "bunnynet_pullzone_hostname" "ohlasy-images-i" {
   tls_enabled = true
   force_ssl   = false
 }
+
+# DNS for i.ohlasy.info
+resource "bunnynet_dns_record" "pipeline_images" {
+  zone  = 1150667 # ohlasy.info
+  name  = "i"
+  type  = "CNAME"
+  value = "ohlasy-images.b-cdn.net"
+  ttl   = 300
+}
+
+//
+// Resize Service
+//
 
 # Image resizing service running from a Docker container
 resource "bunnynet_compute_container_app" "imgproxy" {
@@ -105,9 +122,19 @@ resource "bunnynet_pullzone" "imgproxy" {
 }
 
 # Custom host name for the resize CDN above
-resource "bunnynet_pullzone_hostname" "imgproxy-thumbs" {
+resource "bunnynet_pullzone_hostname" "imgproxy" {
   pullzone    = bunnynet_pullzone.imgproxy.id
   name        = "thumbs.ohlasy.info"
   tls_enabled = true
   force_ssl   = false
 }
+
+# DNS for thumbs.ohlasy.info
+resource "bunnynet_dns_record" "imgproxy" {
+  zone  = 1150667 # ohlasy.info
+  name  = "thumbs"
+  type  = "CNAME"
+  value = "mc-pgmhpyx75w.b-cdn.net"
+  ttl   = 300
+}
+

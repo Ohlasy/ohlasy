@@ -32,6 +32,47 @@ resource "bunnynet_pullzone" "web" {
 }
 
 //
+// DNS Records
+//
+
+locals {
+  web_dns_zone = 1150667 # ohlasy.info
+}
+
+resource "bunnynet_dns_record" "web_apex" {
+  zone  = local.web_dns_zone
+  name  = ""
+  type  = "A"
+  value = "216.150.1.1"
+  ttl   = 300
+}
+
+resource "bunnynet_dns_record" "web_www" {
+  zone  = local.web_dns_zone
+  name  = "www"
+  type  = "CNAME"
+  value = "0a6e0d1a1fb27ab1.vercel-dns-016.com"
+  ttl   = 300
+}
+
+resource "bunnynet_dns_record" "google_site_verification" {
+  zone  = local.web_dns_zone
+  name  = ""
+  type  = "TXT"
+  value = "google-site-verification=PgAoSyHpGcMP8-Dd8glLopr-PlTuOeqmjK8kSf6CMc0"
+  ttl   = 300
+}
+
+# static.ohlasy.info, will be deleted soon
+resource "bunnynet_dns_record" "static" {
+  zone  = local.web_dns_zone
+  name  = "static"
+  type  = "CNAME"
+  value = "sites-ohlasy-web-a0z80d.b-cdn.net"
+  ttl   = 300
+}
+
+//
 // Redirects
 //
 
