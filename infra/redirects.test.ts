@@ -28,3 +28,16 @@ for (const [source, destination, status] of redirects) {
     );
   });
 }
+
+// This is mostly documenting how trailing slashes work under current setup
+test("Trailing slashes", async () => {
+  const fetchStatus = (path: string) =>
+    fetch(new URL(path, baseUrl), { redirect: "manual" }).then(
+      ({ status }) => status,
+    );
+
+  assert.equal(await fetchStatus("/about"), 200);
+  assert.equal(await fetchStatus("/about/"), 200);
+  assert.equal(await fetchStatus("/about/index.html"), 200);
+  assert.equal(await fetchStatus("/podcasty/ohlasy/feed/"), 404);
+});
