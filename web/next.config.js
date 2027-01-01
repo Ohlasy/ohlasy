@@ -2,6 +2,10 @@
  * @type {import('next').NextConfig}
  */
 const nextConfig = {
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   transpilePackages: ["@ohlasy/core"],
   logging: {
     fetches: {
