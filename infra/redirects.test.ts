@@ -17,7 +17,7 @@ const redirects = [
 ] as const;
 
 for (const [source, destination, status] of redirects) {
-  test(`Bunny redirects ${source} to ${destination} with ${status}`, async () => {
+  test(`Redirect ${source} to ${destination} with ${status}`, async () => {
     const url = new URL(source, baseUrl);
     const response = await fetch(url, { redirect: "manual" });
     const location = response.headers.get("location");
@@ -40,4 +40,23 @@ test("Trailing slashes", async () => {
   assert.equal(await fetchStatus("/about/"), 200);
   assert.equal(await fetchStatus("/about/index.html"), 200);
   assert.equal(await fetchStatus("/podcasty/ohlasy/feed/"), 404);
+});
+
+test("Redirect www.ohlasy.info to apex domain", async () => {
+  const response = await fetch("https://www.ohlasy.info/", {
+    redirect: "manual",
+  });
+  assert.equal(response.status, 308);
+  assert.equal(response.headers.get("location"), "https://ohlasy.info/");
+});
+
+test("Preserve other rules when redirecting www", async () => {
+  const response = await fetch("https://www.ohlasy.info/clanky/?rok=2026", {
+    redirect: "manual",
+  });
+  assert.equal(response.status, 308);
+  assert.equal(
+    response.headers.get("location"),
+    "https://ohlasy.info/clanky/?rok=2026",
+  );
 });
