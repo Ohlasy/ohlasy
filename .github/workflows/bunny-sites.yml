@@ -13,9 +13,6 @@ concurrency:
   group: bunny-sites
   cancel-in-progress: false
 
-env:
-  STATIC_EXPORT: 1
-
 jobs:
   deploy:
     runs-on: ubuntu-latest
