@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-const baseUrl = "https://static.ohlasy.info";
+const baseUrl = "https://ohlasy.info";
 
 const redirects = [
   ["/podcast.xml", "/podcasty/ohlasy/feed", 301],
@@ -46,17 +46,25 @@ test("Redirect www.ohlasy.info to apex domain", async () => {
   const response = await fetch("https://www.ohlasy.info/", {
     redirect: "manual",
   });
-  assert.equal(response.status, 308);
+  assert.equal(response.status, 301);
   assert.equal(response.headers.get("location"), "https://ohlasy.info/");
 });
 
-test("Preserve other rules when redirecting www", async () => {
+test("Preserve the path and query when redirecting www", async () => {
   const response = await fetch("https://www.ohlasy.info/clanky/?rok=2026", {
     redirect: "manual",
   });
-  assert.equal(response.status, 308);
+  assert.equal(response.status, 301);
   assert.equal(
     response.headers.get("location"),
     "https://ohlasy.info/clanky/?rok=2026",
   );
+});
+
+test("Redirect www to the apex before applying path redirects", async () => {
+  const response = await fetch("https://www.ohlasy.info/volby", {
+    redirect: "manual",
+  });
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get("location"), "https://ohlasy.info/volby");
 });
