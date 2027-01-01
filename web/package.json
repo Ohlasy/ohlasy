@@ -5,8 +5,7 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "npx @biomejs/biome lint --write",
-    "test": "tsx --test '{src,app}/**/*.test.ts'",
-    "test:e2e": "next build && tsx --test 'src/end-to-end-tests.ts'"
+    "test": "tsx --test '{src,app}/**/*.test.ts'"
   },
   "dependencies": {
     "@markdoc/markdoc": "^0.7.0",

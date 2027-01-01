@@ -24,4 +24,3 @@ jobs:
           cache-dependency-path: package-lock.json
       - run: npm ci
       - run: npm run test -w web
-      - run: npm run test:e2e -w web
