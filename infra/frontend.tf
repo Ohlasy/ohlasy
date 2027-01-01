@@ -1,3 +1,7 @@
+locals {
+  web_dns_zone = 1150667 # ohlasy.info
+}
+
 // The storage zone for our statically deployed website version
 resource "bunnynet_storage_zone" "web" {
   custom_404_file_path = "/deploys/36ace80749db/404.html"
@@ -31,22 +35,16 @@ resource "bunnynet_pullzone" "web" {
   routing {}
 }
 
-//
-// DNS Records
-//
-
-locals {
-  web_dns_zone = 1150667 # ohlasy.info
-}
-
+# DNS: ohlasy.info
 resource "bunnynet_dns_record" "web_apex" {
   zone  = local.web_dns_zone
   name  = ""
-  type  = "A"
-  value = "216.150.1.1"
+  type  = "CNAME"
+  value = "sites-ohlasy-web-a0z80d.b-cdn.net"
   ttl   = 300
 }
 
+# DNS: www.ohlasy.info
 resource "bunnynet_dns_record" "web_www" {
   zone  = local.web_dns_zone
   name  = "www"
@@ -55,20 +53,12 @@ resource "bunnynet_dns_record" "web_www" {
   ttl   = 300
 }
 
+# DNS: Google site verification
 resource "bunnynet_dns_record" "google_site_verification" {
   zone  = local.web_dns_zone
   name  = ""
   type  = "TXT"
   value = "google-site-verification=PgAoSyHpGcMP8-Dd8glLopr-PlTuOeqmjK8kSf6CMc0"
-  ttl   = 300
-}
-
-# static.ohlasy.info, will be deleted soon
-resource "bunnynet_dns_record" "static" {
-  zone  = local.web_dns_zone
-  name  = "static"
-  type  = "CNAME"
-  value = "sites-ohlasy-web-a0z80d.b-cdn.net"
   ttl   = 300
 }
 
