@@ -258,7 +258,7 @@ resource "bunnynet_pullzone_edgerule" "article_archive_year" {
 resource "bunnynet_pullzone_edgerule" "legacy_ohlasy_podcast_feed" {
   enabled     = true
   pullzone    = bunnynet_pullzone.web.id
-  description = "Redirect /podcast.xml and /podcast/feed.xml to /podcasty/ohlasy/feed"
+  description = "Redirect legacy Ohlasy podcast feed URLs to /podcasty/ohlasy/feed"
   priority    = 14
 
   actions = [
@@ -278,6 +278,7 @@ resource "bunnynet_pullzone_edgerule" "legacy_ohlasy_podcast_feed" {
       patterns = [
         "pattern:^https?://[^/]+/podcast%.xml$",
         "pattern:^https?://[^/]+/podcast/feed%.xml$",
+        "pattern:^https?://[^/]+/podcasty/ohlasy/feed/$",
       ]
       parameter1 = null
       parameter2 = null
@@ -288,7 +289,7 @@ resource "bunnynet_pullzone_edgerule" "legacy_ohlasy_podcast_feed" {
 resource "bunnynet_pullzone_edgerule" "legacy_hrebenovka_podcast_feed" {
   enabled     = true
   pullzone    = bunnynet_pullzone.web.id
-  description = "Redirect /podcast/hrebenovka.xml to /podcasty/hrebenovka/feed"
+  description = "Redirect legacy Hrebenovka podcast feed URLs to /podcasty/hrebenovka/feed"
   priority    = 15
 
   actions = [
@@ -305,7 +306,10 @@ resource "bunnynet_pullzone_edgerule" "legacy_hrebenovka_podcast_feed" {
     {
       type       = "Url"
       match_type = "MatchAny"
-      patterns   = ["pattern:^https?://[^/]+/podcast/hrebenovka%.xml$"]
+      patterns = [
+        "pattern:^https?://[^/]+/podcast/hrebenovka%.xml$",
+        "pattern:^https?://[^/]+/podcasty/hrebenovka/feed/$",
+      ]
       parameter1 = null
       parameter2 = null
     }

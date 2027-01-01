@@ -20,7 +20,9 @@ for (const path of feedPaths) {
 const redirects = [
   ["/podcast.xml", "/podcasty/ohlasy/feed", 301],
   ["/podcast/feed.xml", "/podcasty/ohlasy/feed", 301],
+  ["/podcasty/ohlasy/feed/", "/podcasty/ohlasy/feed", 301],
   ["/podcast/hrebenovka.xml", "/podcasty/hrebenovka/feed", 301],
+  ["/podcasty/hrebenovka/feed/", "/podcasty/hrebenovka/feed", 301],
   ["/podcast.html", "/podcasty", 301],
   ["/podcast", "/podcasty", 301],
   ["/darujte", "https://www.darujme.cz/darovat/1213575", 302],
@@ -53,7 +55,6 @@ test("Trailing slashes", async () => {
   assert.equal(await fetchStatus("/about"), 200);
   assert.equal(await fetchStatus("/about/"), 200);
   assert.equal(await fetchStatus("/about/index.html"), 200);
-  assert.equal(await fetchStatus("/podcasty/ohlasy/feed/"), 404);
 });
 
 test("Redirect www.ohlasy.info to apex domain", async () => {
