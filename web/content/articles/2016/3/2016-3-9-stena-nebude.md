@@ -9,7 +9,7 @@ tags:
     - sport
 ---
 
-*Výsledek [statického posudku](http://data.ohlasy.info/statika-stena.pdf), který si město nechalo zpracovat, znamená s nejvyšší pravděpodobností konec myšlenky vybudovat na zadní straně projekční stěny boskovického letního kina lezeckou stěnu. Posudek říká, že stěnu by musela nést samostatná konstrukce. Její vybudování by přišlo na více než 3 miliony a navíc by zkomplikovalo aktuální projekt, který v prostoru za plátnem počítá s výstavbou zázemí pro kulturní akce.*
+*Výsledek [statického posudku](https://data.ohlasy.info/2016/statika-stena.pdf), který si město nechalo zpracovat, znamená s nejvyšší pravděpodobností konec myšlenky vybudovat na zadní straně projekční stěny boskovického letního kina lezeckou stěnu. Posudek říká, že stěnu by musela nést samostatná konstrukce. Její vybudování by přišlo na více než 3 miliony a navíc by zkomplikovalo aktuální projekt, který v prostoru za plátnem počítá s výstavbou zázemí pro kulturní akce.*
 
 {% photo src="https://i.ohlasy.info/i/ieho7ew.jpg" author="Tomáš Znamenáček" /%}
 
